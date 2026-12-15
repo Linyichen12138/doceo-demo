@@ -1671,6 +1671,25 @@ nav #stepMain:hover,nav #stepMain:focus-visible{background:#024c47;outline:2px s
 .stepsAll h3{scroll-margin-top:6em}
 @media(max-width:1180px){header nav:has(#stepMain) button i,#stepMain span{display:none}header nav:has(#stepMain){gap:.58em}header .tools{gap:.32em}}
 @media(max-width:980px){header .bar{flex-wrap:wrap}header nav:has(#stepMain){order:4;width:100%;justify-content:space-between;gap:.28em;overflow:auto}header nav:has(#stepMain) button{font-size:min(14px,3.3vw)}header .tools{margin-left:auto}.stepsAll .stepTabs button{flex:1;flex-direction:column;gap:.28em;padding:.55em .16em;font-size:12px}.stepsAll .stepTabs small{font-size:11px}.stepDialog #inside{padding-inline:.75em}nav #stepMain{padding:.48em .38em}}
+@media(max-width:760px){
+ footer .footleft #pitchCue:not([hidden]){display:inline-flex!important}
+ footer .footleft:has(#pitchCue:not([hidden])){flex-direction:column;align-items:flex-start;gap:1px;padding-block:3px}
+ footer .footleft:has(#pitchCue:not([hidden])) button{font-size:11.5px!important;padding:2px 1px;line-height:1.3}
+ .stepsAll .scroll table{min-width:0;display:block}
+ .stepsAll .scroll thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .stepsAll .scroll tbody{display:block}
+ .stepsAll .scroll tbody tr{display:grid;grid-template-columns:1fr 1.4fr;gap:5px 8px;border-bottom:1px solid #c4dad7;padding:10px;align-items:center}
+ .stepsAll .scroll tbody tr.active{background:#dff4ec}
+ .stepsAll .scroll tbody tr td{padding:0;border:0;background:transparent;white-space:normal;min-height:0;font-size:13px}
+ .stepsAll .scroll tbody tr td:first-child{font-weight:650}
+ .stepsAll .scroll tbody tr td:nth-child(2){text-align:right}
+ .stepsAll .scroll tbody tr td:nth-child(n+3){grid-column:1/-1}
+ .stepsAll .scroll tbody tr td:nth-child(n+4){color:#435d67;font-size:12px}
+ .stepsAll .scroll tbody tr td small{margin-block:2px}
+ .stepsAll .scroll tbody tr td:nth-child(2):last-child:after,.stepsAll .scroll tbody tr:not(:has(td:nth-child(5))) td:nth-child(2):after,.stepsAll .scroll tbody tr:has(td:nth-child(5)) td:nth-child(3):after{content:' s'}
+ .stepsAll .scroll tbody tr td[data-label]:nth-child(n+4):before{content:attr(data-label) ' · ';font-weight:600;color:#254354}
+ .stepsAll .tag{font-size:13px}.stepsAll .stepHelp{font-size:12px;line-height:1.35;gap:.35em}
+}
  </style></head>
 <body>
 <header><div class="wrap bar"><button class="logo" onclick="openIntro(0)" aria-label="doceo · 回到开场" title="回到开场 · 0"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#14394a" d="M3 3H15A13 13 0 0 1 15 29H3V3Z"/><path fill="#4edac0" d="M3 9H15A7 7 0 0 1 15 23H3Z"/><path fill="white" d="M3 14H15A2 2 0 0 1 15 18H3Z"/></svg>doceo</button>
@@ -2816,6 +2835,7 @@ function open(key){
  const tabs=ids.map((k,i)=>`<button data-book="${k}" aria-pressed="${k===key}" onclick="StepBook.open('${k}')"><i>${k}</i>${names[i]}<small>${states[k].steps.length} ${'工步'}${k==='B'?' · 15 动作':''}</small></button>`).join('')
  const actions=key==='B'?btn('查看 15 条双手动作 ↓',"document.getElementById('actionRows').scrollIntoView({block:'start'})",'link'):''
  box('工步与动作　·　'+names[ids.indexOf(key)],`<section class="stepsAll"><div class="stepTabs">${tabs}</div><div class="stepHelp"><span>点击编号回看对应画面，绿色标出当前工步。</span>${actions}${btn('字段与原值 →',"StepBook.raw('"+key+"')",'link')}</div>${annotation(key,true)}</section>`,'stepDialog')
+ for(const el of $('inside').querySelectorAll('table')){const labels=[...el.querySelectorAll('th')].map(h=>h.firstChild.textContent);el.querySelectorAll('tbody tr').forEach(row=>[...row.cells].forEach((cell,i)=>cell.dataset.label=labels[i]))}
  history.replaceState(null,'','#steps-'+key)
  $('inside').querySelector('.stepsAll').onclick=e=>{const b=e.target.closest('[data-jump]');if(b){const k=b.dataset.jump;shortRun=false;Ch3.open(2+ids.indexOf(k),{atSecond:Number(b.dataset.time)})}}
 }
