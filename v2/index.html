@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>doceo · 工业训练数据与自动化训练平台汇报</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23006d61'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='19' font-weight='800' fill='white'%3Ed%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand" id="brandHome" title="回到第一页">
+        <span class="brand-mark">d</span>
+        <span>doceo</span>
+      </div>
+      <nav class="layer-nav" id="layerNav" aria-label="三层架构导航"></nav>
+    </div>
+    <div class="top-tools">
+      <button class="btn" id="btnCatalog">汇报目录</button>
+      <button class="btn" id="btnRefs">参考资料库</button>
+      <a class="btn soft" id="btnPrd" href="https://fcn62a15z86m.feishu.cn/docx/RZWSdvJvSoJ0M3xyEpHc4YWtnNf" target="_blank" rel="noopener noreferrer">飞书总 PRD ↗</a>
+      <a class="btn" id="btnWorkbench" href="http://127.0.0.1:5173/" target="_blank" rel="noopener noreferrer" title="本地未启动时可在附录打开在线镜像">5173 工作台 ↗</a>
+      <button class="btn" id="btnFull" title="全屏演示">⛶</button>
+    </div>
+  </header>
+
+  <div id="partbar">
+    <div class="subline" id="subNav"></div>
+    <span class="clock-pill" id="paceLabel"></span>
+  </div>
+
+  <main id="stage"></main>
+
+  <footer class="bottombar">
+    <div class="foot-left">
+      <button class="btn sm" id="btnCue">讲解卡　＋</button>
+      <span class="source-tag" id="sourceTag"></span>
+    </div>
+    <div class="foot-right">
+      <span class="page-counter" id="pageCounter">← → 翻页　1 / 14</span>
+      <button class="btn" id="btnPrev">← 上一页</button>
+      <button class="btn primary" id="btnNext">下一页 →</button>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="dlg">
+    <div class="modal-head">
+      <h2 id="dlgTitle"></h2>
+      <button class="btn sm" id="dlgClose">返回演示　×</button>
+    </div>
+    <div class="modal-body" id="dlgBody"></div>
+  </dialog>
+
+  <script src="./data/origin-data.js"></script>
+  <script src="./data/prd-demo-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
