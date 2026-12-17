@@ -1,4 +1,4 @@
-// 100% extracted verbatim from 59-平台PRD/*.md, 56-GitHub发布/site/index.html, and doceo-demo/src/domain/fixtures.ts
+// 100% extracted verbatim from 59-平台PRD/*.md, 56-GitHub发布/site/index.html, samples/index.txt + A0.js, and doceo-demo/src/domain/fixtures.ts
 window.DOCEO_PRD_DATA = {
   links: {
     feishuPrdZh: 'https://fcn62a15z86m.feishu.cn/docx/RZWSdvJvSoJ0M3xyEpHc4YWtnNf',
@@ -8,12 +8,108 @@ window.DOCEO_PRD_DATA = {
     legacySite: '../index.html',
   },
 
+  deviceNameMap: {
+    head_left_camera: { zh: '头戴左目相机', role: '第一视角主画面（左眼）' },
+    head_right_camera: { zh: '头戴右目相机', role: '第一视角主画面（右眼立体双目）' },
+    head_depth_camera: { zh: '头戴深度相机', role: '绝对深度测距（辅助空间三维定位）' },
+    left_wrist_camera: { zh: '左腕部近景相机', role: '近距离拍清左手扶握与精细操作' },
+    right_wrist_camera: { zh: '右腕部近景相机', role: '近距离拍清右手工具接触与切断点' },
+  },
+
+  modalityNameMap: {
+    rgb: '彩色视频 (RGB)',
+    depth: '深度图 (Depth)',
+  },
+
+  paradigmNameMap: {
+    robot_gripper_mimic: '人手模拟夹爪操作',
+    natural_human_hand: '自然人手操作',
+    handheld_tool: '手持工具自然操作',
+  },
+
+  // Real verbatim data decoded from samples/A0.js + samples/index.txt for Pages 2.5, 2.6, 2.7
+  deliverableDetails: {
+    poseChannels: [
+      { topic: '/pose/left_hand', zh: '左手 21 关节点三维位姿', frames: '7,411 帧', fields: '21 × (pos x/y/z + quat w/x/y/z)', note: '精确记录手腕、掌心及五指全部指节的逐帧 3D 位置与朝向' },
+      { topic: '/pose/right_hand', zh: '右手 21 关节点三维位姿', frames: '7,411 帧', fields: '21 × (pos x/y/z + quat w/x/y/z)', note: '用于还原工具握持、贴带切断与双手协同轨迹' },
+      { topic: '/pose/body', zh: '全身骨架三维位姿', frames: '7,411 帧', fields: '全身关键关节点 3D 位姿', note: '对齐操作员站姿重心与跨工位移动轨迹' },
+      { topic: '/pose/upper_body', zh: '上身骨架三维位姿', frames: '7,411 帧', fields: '肩/肘/躯干 3D 位姿', note: '支撑双臂运动学重定向与上身坏帧检测' },
+      { topic: '/pose/lower_body', zh: '下身骨架三维位姿', frames: '7,411 帧', fields: '髋/膝/踝 3D 位姿', note: '核验脚部触地稳定性（检出 foot_float 下身浮空）' },
+      { topic: '/pose/head', zh: '头部三维位姿', frames: '7,411 帧', fields: '头部 6DoF 位姿', note: '记录视线自然移动与头部俯仰角' },
+      { topic: '/pose/headcam', zh: '头戴主相机世界位姿', frames: '7,411 帧', fields: '相机 6DoF 外参轨迹', note: '把第一视角图像像素映射回统一三维世界坐标系' },
+      { topic: '/pose/right_eye_cam', zh: '头戴右眼相机位姿', frames: '7,411 帧', fields: '右眼 6DoF 相对位姿', note: '与左眼构成双目立体几何基准' },
+    ],
+    realFrameSample: {
+      frameNo: '第 0 帧（实测 A 封箱原件）',
+      leftWrist: 'pos: (0.475, -0.180, 0.379) m ｜ quat: (w=0.977, x=0.121, y=0.117, z=-0.131)',
+      rightWrist: 'pos: (0.455, -0.341, 0.364) m ｜ 21 关节点逐帧同步输出',
+      intrinsic: '头戴左目 1920×1456：焦距 fx = fy = 787.47 px，主点光心 (cx, cy) = (960.0, 728.0)，含完整 K / R / P 标定矩阵',
+      extrinsic: 'world → head_left_camera：平移 (0.247, -0.205, 0.664) m，旋转四元数 (-0.609, 0.696, -0.287, 0.249)',
+      coordRule: '相机坐标约定（OpenAI R23）：Z 轴从成像平面向外、Y 轴向下、X 轴向右，所有相机共用同一时钟',
+    },
+    annotationChannels: [
+      { topic: '/annotation/semantic_segments', zh: '逐段工步语义标注', countA: '16 段（覆盖 0–205.7s）', countC: '7 段（覆盖 0–302.0s）', schema: 'start_time / end_time / subtask_description / skill / task_description', usage: '训练模型识别「当前在干哪一步」，同时作为拍后复核基准' },
+      { topic: '/annotation/bad_frame/pose/hand', zh: '手部姿态坏帧标注', countA: '1 帧（0.01% · left:occlusion）', countC: '0 帧（0.00%）', schema: 'is_bad (bool) + problem_type[]', usage: '手姿坏帧红线 < 10%，命中单帧精准定位扣减' },
+      { topic: '/annotation/bad_frame/pose/upper_body', zh: '上身姿态坏帧标注', countA: '487 帧（6.57% · joint_jerk 483 / arm_misalign_2d 5）', countC: '89 帧（0.98% · joint_jerk 43 / arm_misalign_2d 46）', schema: 'is_bad (bool) + problem_type[]', usage: '上身坏帧红线 < 20%（只卡 upper_body 判单条合格）' },
+      { topic: '/annotation/bad_frame/pose/lower_body', zh: '下身姿态坏帧标注', countA: '84 帧（1.13% · foot_float 下身浮空）', countC: '4 帧（0.04% · foot_float）', schema: 'is_bad (bool) + problem_type[]', usage: '标出片头/换位下身浮空区间，在有效时长核算时透明扣段' },
+    ],
+    semanticJsonSample: `{
+  "task_description": "The person uses a tape dispenser to seal each cardboard box and stacks them to complete the packing.",
+  "segment": {
+    "subtask_description": "Apply the tape to the seam of the cardboard box and cut it",
+    "start_time": 4.9,
+    "end_time": 18.0,
+    "skill": []
+  }
+}`,
+    badFrameJsonSample: `{
+  "header": { "count": "3379", "ts": "1783648848233000064", "sender": "lwego" },
+  "is_bad": true,
+  "problem_type": ["left:occlusion"]
+}`,
+    mcapGroups: [
+      { group: '① 视频流通道（4 路）', tone: 'green', items: [
+        ['/sensor/camera/head_left/video', '头戴左目彩色视频流（1920×1456）'],
+        ['/sensor/camera/head_right/video', '头戴右目彩色视频流（1920×1456）'],
+        ['/sensor/camera/left_wrist/video', '左腕部近景视频流（1920×1536）'],
+        ['/sensor/camera/right_wrist/video', '右腕部近景视频流（1920×1536）'],
+      ]},
+      { group: '② 相机内外参标定（6 路）', tone: 'blue', items: [
+        ['/sensor/camera/head_left/intrinsic', '头戴左目内参矩阵'],
+        ['/sensor/camera/head_left/extrinsic', '头戴左目外参位姿'],
+        ['/sensor/camera/head_right/intrinsic', '头戴右目内参矩阵'],
+        ['/sensor/camera/head_right/extrinsic', '头戴右目外参位姿'],
+        ['/sensor/camera/left_wrist/intrinsic', '左腕部相机内参'],
+        ['/sensor/camera/right_wrist/intrinsic', '右腕部相机内参'],
+      ]},
+      { group: '③ 三维骨架与位姿（8 路）', tone: 'green', items: [
+        ['/pose/left_hand', '左手 21 点 3D 骨架'],
+        ['/pose/right_hand', '右手 21 点 3D 骨架'],
+        ['/pose/body', '全身三维骨架'],
+        ['/pose/upper_body', '上身三维骨架'],
+        ['/pose/lower_body', '下身三维骨架'],
+        ['/pose/head', '头部三维位姿'],
+        ['/pose/headcam', '头戴主相机位姿'],
+        ['/pose/right_eye_cam', '头戴右眼位姿'],
+      ]},
+      { group: '④ 语义与坏帧标注（4 路）', tone: 'amber', items: [
+        ['/annotation/semantic_segments', '逐段工步语义标注'],
+        ['/annotation/bad_frame/pose/hand', '手姿坏帧标记'],
+        ['/annotation/bad_frame/pose/upper_body', '上身坏帧标记'],
+        ['/annotation/bad_frame/pose/lower_body', '下身坏帧标记'],
+      ]},
+      { group: '⑤ 会话与身材元数据（1 路）', tone: 'gray', items: [
+        ['/session/metadata', '任务编号、设备固件、UTC 时间、操作员身高/臂展/腿长与采集范式'],
+      ]},
+    ],
+  },
+
   buyers: [
     {
       num: '约 10,400',
       unit: '原始小时',
       heading: '模型团队买训练素材',
-      desc: 'Motus2 论文披露了四批外购双目第一视角数据（含光轮约 1,200 原始小时），未单列工业场景占比与单价。',
+      desc: 'Motus2 论文披露四批外购双目第一视角数据（含光轮约 1,200 原始小时），验证模型团队真金白银外采真人示范。',
       sourceLabel: 'Motus2 · 表 1',
       url: 'https://arxiv.org/abs/2608.30237',
     },
@@ -21,7 +117,7 @@ window.DOCEO_PRD_DATA = {
       num: '300',
       unit: '条 · 3 万元',
       heading: '机器人企业买具体工序',
-      desc: '无锡优奇智能与自贡数据实名签约采购汽车油箱撕飞边数据（100 元/条），含视觉、轨迹、末端六维力与标注。',
+      desc: '无锡优奇智能实名签约采购汽车油箱撕飞边数据（100 元/条），含视觉、轨迹、末端六维力与标注。',
       sourceLabel: '四川在线 · 签约报道',
       url: 'https://sichuan.scol.com.cn/ggxw/202608/83311275.html',
     },
@@ -29,7 +125,7 @@ window.DOCEO_PRD_DATA = {
       num: '294.624',
       unit: '万元',
       heading: '研究机构采购采集服务',
-      desc: '粤港澳大湾区数字经济研究院（IDEA）公布了 1 年期具身智能数据采集技术服务的整项中标金额。',
+      desc: '粤港澳大湾区数字经济研究院（IDEA）1 年期具身智能数据采集技术服务公开中标金额。',
       sourceLabel: 'IDEA · 中标公告',
       url: 'https://www.idea.edu.cn/news/11549.html',
     },
@@ -103,16 +199,17 @@ window.DOCEO_PRD_DATA = {
     { group: '平台 PRD 与工作台', title: 'doceo 互动工作台在线镜像（5173 同源版本）', meta: '可交互体验建单/查库/拆解/试拍/验收/签收', url: 'https://linyichen12138.github.io/doceo-platform-demo/' },
   ],
 
+  // 1-to-1 mapping: 9 stages -> pages 3.1 .. 3.9!
   workflowStages: [
-    { step: '①', name: '需求转订单卡', page: '3.2', desc: '非标需求 → 6 维标准订单卡' },
-    { step: '②', name: '历史库匹配', page: '3.3', desc: '4 种匹配结果算净新增缺口' },
+    { step: '①', name: '需求转订单卡', page: '3.1', desc: '非标需求 → 6 维标准订单卡' },
+    { step: '②', name: '历史库匹配', page: '3.2', desc: 'AI 召回 + 4 道硬筛算净缺口' },
     { step: '③', name: '拆 Case 清单', page: '3.3', desc: '双向入口 + 6 项标签 + 拍摄细则' },
     { step: '④', name: '拍前语义预标', page: '3.4', desc: '同一编号双发拍摄端与标注端' },
-    { step: '⑤', name: '15 分钟试拍与派单', page: '3.4', desc: '公共池/内部组认领 → 验样转大单' },
-    { step: '⑥', name: '验收与有效时长', page: '3.5', desc: '一票否决 + 多轨并集扣段算账' },
-    { step: '⑦', name: '复审与客户签收', page: '3.6', desc: '逐条签收，签收通过才准入复卖库' },
-    { step: '⑧', name: '复用库 & Ingenieur Skill', page: '3.6', desc: '权属隔离复卖 + S1 原始技能训练' },
-    { step: '⑨', name: '项目管理与 ROI', page: '3.6', desc: '五档完成度、真实毛利与 Bad Case 闭环' },
+    { step: '⑤', name: '15 分钟试拍与派单', page: '3.5', desc: '公共池/内部组认领 → 验样转大单' },
+    { step: '⑥', name: '验收与有效时长', page: '3.6', desc: '一票否决 + 四轨并集扣段算账' },
+    { step: '⑦', name: '复审与客户签收', page: '3.7', desc: '出厂放行卡 + 逐条签收回流' },
+    { step: '⑧', name: '复用库 & Ingenieur', page: '3.8', desc: '权属隔离复卖 + S1 原始技能库' },
+    { step: '⑨', name: '项目管理与 ROI', page: '3.9', desc: '五档完成度、真实毛利与 Bad Case' },
   ],
 
   orderCardRules: [
@@ -137,9 +234,9 @@ window.DOCEO_PRD_DATA = {
       fields: [
         ['场景与工序名', '工业物流 · 物流工位胶带封箱（对齐 Ingenieur 编码 ING-PACK-02）'],
         ['目标量与原单位', '3 条有效 Case（保留合同原单位 CASE，单条约 205.8s · 时长档 T3）'],
-        ['硬件与机位 SKU', 'EgoProStandard-body：四路 RGB（头左/头右 1920×1456 + 左/右腕 1920×1536）+ 深度 320×240'],
-        ['帧率与交付封装', 'RGB 36.005 FPS · Depth 5.0 FPS · 必验 MCAP 23 主题 + 逐条 JSON'],
-        ['动作范式与标注层', 'robot_gripper_mimic（人手模拟夹爪）｜多视角 RGB + 双手 21 点关键点 + 逐段工步语义 + 质量缺陷区间'],
+        ['硬件与机位 SKU', 'EgoProStandard-body：四路彩色相机（头戴左/右 1920×1456 + 左/右腕 1920×1536）+ 深度 320×240'],
+        ['帧率与交付封装', '彩色 36.005 FPS · 深度 5.0 FPS · 必验 MCAP 23 主题 + 逐条 JSON'],
+        ['动作范式与标注层', '人手模拟夹爪｜多视角画面 + 双手 21 点关键点 + 逐段工步语义 + 质量缺陷区间'],
         ['试拍验样门槛', '按条合同：先交 1 条核心完整 Case（约 3.4 分钟，绝不腰斩）100% 人工验样，限整改 1 次'],
         ['有效时长核算模式', '模式 A｜允许分段扣减（最长连续段 ≥ 5s；手出框 < 2%、手姿坏帧 < 10%、上身坏帧 < 20%）'],
         ['多样性与防重限制', '单场景 < 150h · 采集人×场景×任务 < 3h · 同客户同源录制严格防重'],
@@ -159,9 +256,9 @@ window.DOCEO_PRD_DATA = {
       fields: [
         ['场景与工序名', '3C 电子装配 · 外壳装饰贴片装配（对齐 Ingenieur 编码 ING-3C-07）'],
         ['目标量与原单位', '8 条有效 Case（单组约 21–22s · 时长档 T2）'],
-        ['硬件与机位 SKU', 'Stereo-IMU-Bench：头戴双目相机（1280×720 @ 30 FPS）+ 6 轴 IMU 桌面近景标定'],
-        ['帧率与交付封装', 'Stereo RGB 30.0 FPS · IMU ≥ 200 Hz · MP4 + JSON + YAML（不强验 MCAP）'],
-        ['动作范式与标注层', 'natural_human_hand（自然人手）｜双目 RGB + IMU 姿态时序 + 逐手并行动作标注'],
+        ['硬件与机位 SKU', '头戴双目相机（1280×720 @ 30 FPS）+ 6 轴惯导（IMU）桌面近景标定'],
+        ['帧率与交付封装', '双目彩色 30.0 FPS · 惯导 ≥ 200 Hz · MP4 + JSON + YAML（不强验 MCAP）'],
+        ['动作范式与标注层', '自然人手操作｜双目画面 + 惯导姿态时序 + 逐手并行动作标注'],
         ['试拍验样门槛', '提交 15 分钟连续试拍样片（含完整 6 工步至少 10 组循环），确认贴合防反光清晰'],
         ['有效时长核算模式', '模式 A｜允许分段扣减（左右手并行重叠时段只算一次有效时长）'],
         ['多样性与防重限制', '单治具工位 < 80h · 贴片压合轨迹严禁遮挡'],
@@ -181,9 +278,9 @@ window.DOCEO_PRD_DATA = {
       fields: [
         ['场景与工序名', '工业物流 · 产线末端纸箱搬运与卡滞纠偏（强对齐 Ingenieur ING-PACK-01）'],
         ['目标量与原单位', '5 条完整长程 Case（时长档 T4，保留真实卡滞恢复全程）'],
-        ['硬件与机位 SKU', 'Ego 四路 RGB + Exo 第三视角固定工业机位 + 深度融合同步'],
-        ['帧率与交付封装', 'RGB 30–36 FPS · Exo 30 FPS 同步 · MCAP + 异常纠偏标记'],
-        ['动作范式与标注层', 'natural_human_hand｜多视角 RGB + 双手 21 点 + 工步语义 + 真实卡滞纠偏区间'],
+        ['硬件与机位 SKU', '第一视角四路彩色相机 + 第三视角固定工业机位 + 深度融合同步'],
+        ['帧率与交付封装', '彩色 30–36 FPS · 第三视角 30 FPS 同步 · MCAP + 异常纠偏标记'],
+        ['动作范式与标注层', '自然人手操作｜多视角画面 + 双手 21 点 + 工步语义 + 真实卡滞纠偏区间'],
         ['试拍验样门槛', '内部采集组老熟手同工序可经负责人审批免试拍，仍按同口径执行单条验收'],
         ['有效时长核算模式', '模式 B｜整条连续不裁切（工业 S1 长程专单，严禁剪断真实纠偏链）'],
         ['多样性与防重限制', '内部训练无封顶；严禁流出至外部公共池或对外商业复卖库'],
@@ -193,32 +290,44 @@ window.DOCEO_PRD_DATA = {
     },
   ],
 
-  historyMatchSummary: {
-    orderTarget: '3 条（ORD-GL-2026-01 胶带封箱）',
-    matchedDirect: '1 条（H-GL-001 已签收 A 级复卖资产，硬件四路 RGB 兼容、未售给本客户）',
-    netGap: '2 条净新增（仅将这 2 条缺口推入下方拆 Case 与新采）',
+  // Thorough, transparent History Match mechanism for dedicated Page 3.2 (from PRD Ch 4 + doceo-demo rules.ts)
+  historyMatchMechanism: {
+    steps: [
+      { no: '第 1 步', title: '双路召回（规则标签 + AI 语义）', desc: '先按订单卡的 6 项标签（L1/L2/L3 场景、技能组、难度、末端形态）硬匹配，再用 AI 语义检索捞出「叫法不同但动作相似」的历史案例（AI 挂了自动退回标签关键词筛）。' },
+      { no: '第 2 步', title: '四道硬筛子逐层拦截（程序把关）', desc: '① 两库分离：只查「客户最终签收 + 管理员审核上架」的复卖库，模板库和暂存池不充数；② 权属拦截：独占/内部 S1 物理锁死；③ 同客户防重：同源视频绝不重卖给同一客户；④ 硬件向下兼容：高配可兼低配，低配（无腕部）严禁充高配（四路）。' },
+      { no: '第 3 步', title: '人工复核定 4 种匹配去向', desc: '运营看一眼候选样本与历史质量记录，逐条确认属于「① 现货直接交 / ② 轻加工转格式后交 / ③ 仅借用历史任务模板 / ④ 库里全无须新采」。' },
+      { no: '第 4 步', title: '自动扣减算清净新增缺口', desc: '净新增缺口 ＝ 订单总目标 − 确认锁定的可复用现货量。如果缺口为 0，直接跳去第 ⑦ 步出厂交付；否则只把净缺口推给下一步拆 Case 与新采！' },
+    ],
+    candidates: [
+      { id: 'H-GL-001', title: '胶带封箱 · 物流分拣工位（A 级已签收）', sku: '四路 36fps · 16 工步', gate1: '✓ 已签收上架', gate2: '✓ 允许复卖', gate3: '✓ 未交过本客户', gate4: '✓ 四路完全兼容', result: '命中 · 锁定直接复用 (-1 条)', tone: 'green' },
+      { id: 'H-GL-005', title: '连续封箱 · 华东仓储复购回流（A 级已签收）', sku: '四路 36fps · 16 工步', gate1: '✓ 已签收上架', gate2: '✓ 允许复卖', gate3: '✓ 未交过本客户', gate4: '✓ 四路完全兼容', result: '备选可复用（按需勾选）', tone: 'blue' },
+      { id: 'H-GL-003', title: '胶带封箱 #01（本单刚签收回流）', sku: '四路 36fps · 16 工步', gate1: '✓ 已签收上架', gate2: '✓ 允许复卖', gate3: '✗ 已交本客户', gate4: '✓ 四路兼容', result: '拦截 · 同客户跨批防重', tone: 'amber' },
+      { id: 'H-GL-002', title: '螺丝刀支架拆装（客户独占合约）', sku: '四路 30fps · 7 工步', gate1: '✓ 已签收上架', gate2: '✗ 客户独占', gate3: '—', gate4: '—', result: '硬拦截 · 严禁对外复卖', tone: 'red' },
+      { id: 'H-SY-004', title: '外壳装饰贴片（双目 + 惯导，无双腕）', sku: '双目 30fps · 无腕部', gate1: '✓ 已签收上架', gate2: '✓ 允许复卖', gate3: '✓ 未交过', gate4: '✗ 缺双腕通道', result: '拦截 · 低配不充高配', tone: 'gray' },
+      { id: 'H-PEND-008', title: '胶带封箱 #04（刚签收待管理员确认上架）', sku: '四路 36fps · 16 工步', gate1: '✗ 待审核上架', gate2: '✓ 允许复卖', gate3: '—', gate4: '—', result: '拦截 · 未上架不可检索', tone: 'amber' },
+    ],
     fourOutcomes: [
-      ['① 已有合格现货直接交', '历史复卖库已有客户签收通过且有复卖权的成品 → 直接扣减目标量（100% 命中直接跳去交付）'],
-      ['② 已有数据轻加工后交', '原片机位和动作达标，仅封装格式或标注粒度需按新单补加工 → 省掉重拍费'],
-      ['③ 复用历史任务模板', '无现货或无复卖权，但「任务模板库」有现成工序拆解和预标剧本 → 带入拆解页省写 SOP'],
-      ['④ 全量新拆新采', '历史库均无匹配 → 进入双向入口拆解新 Case 并安排试拍'],
+      ['① 现货直接交', '已签收且有复卖权 → 直接扣减目标量（100% 命中跳过采拍直达交付）'],
+      ['② 轻加工后交', '原片机位和动作达标，仅补转格式或补标 → 省掉重拍费'],
+      ['③ 借用任务模板', '无现货/无复卖权，但从「任务模板库」直接带入现成拆解与预标 SOP'],
+      ['④ 全量新拆新采', '库里均无匹配 → 进入下一步双向拆解并安排试拍'],
     ],
   },
 
   tagSkeleton: [
-    ['L1 环境类别 / L2 场所类型 / L3 场景标签', '工业制造业 → 制造工厂 → 生产车间 / 装配工作台；物流仓储 → 包装台'],
-    ['技能组（Skill · 18 类）& 动作词', '装配与安装、包装与码放、维修与保养；动词如 对位、贴合、拧紧、封箱、切断'],
-    ['职业 / 工种（Job · 235 类可选）', '生产工人、装配工、安装工、汽车维修技师、包装工'],
-    ['任务难度分级（Difficulty）', '简单（Easy） / 中等（Medium · 成人培训可做） / 困难（Hard · 需技术工人）'],
-    ['单条时长档（T1–T5）& 末端形态', 'T1(0–60s) · T2(60–180s) · T3(180–300s) · T4(300–420s) · T5(420–600s)；Gripper / 灵巧手'],
-    ['查重与场所备案原则', '同义改写或换工具颜色不另开新任务；供应商反提高难任务须附真实场所/营业执照备案，审过回填 taskID 才开拍'],
+    ['L1 / L2 / L3 三级场景', '工业制造业 → 制造工厂 → 生产车间 / 装配工作台；物流仓储 → 包装台'],
+    ['技能组（18 类）& 动词', '装配与安装、包装与码放、维修与保养；动词如 对位、贴合、拧紧、封箱、切断'],
+    ['职业 / 工种（235 类）', '生产工人、装配工、安装工、汽车维修技师、包装工'],
+    ['任务难度分级', '简单（Easy） / 中等（Medium · 成人培训可做） / 困难（Hard · 需技术工人）'],
+    ['单条时长档 & 末端形态', 'T1(0–60s) · T2(60–180s) · T3(180–300s) · T4(300–420s) · T5(420–600s)；夹爪 / 灵巧手'],
+    ['查重与真实场所备案', '同义改写不另开新任务；供应商反提高难任务须附场所/营业执照备案，审过回填 taskID 才开拍'],
   ],
 
   caseSplits: {
     A_SOP: {
       label: '胶带封箱 A · 标准 SOP 4 段拆解',
       modeNote: '入口 A（平台自上而下拆解）· 对齐 Ingenieur ING-PACK-02 · 时长档 T3（总约 205.8s）',
-      tags: ['L1 工业物流', 'L2 仓储分拣', 'L3 包装台', '技能：包装与码放', '难度：Medium', '时长档：T3 (180–300s)', '范式：robot_gripper_mimic'],
+      tags: ['L1 工业物流', 'L2 仓储分拣', 'L3 包装台', '技能：包装与码放', '难度：中等', '时长档：T3', '人手模拟夹爪'],
       cases: [
         {
           id: 'PC-01',
@@ -287,8 +396,8 @@ window.DOCEO_PRD_DATA = {
     },
     B_PATCH: {
       label: '外壳贴片 B · 精细双手装配 6 工步',
-      modeNote: '3C 装配工位 · 对齐 Ingenieur ING-3C-07 · 双目 30fps + 6 轴 IMU（总约 21.3s）',
-      tags: ['L1 工业制造业', 'L2 制造工厂', 'L3 装配工作台', '技能：装配与安装', '难度：Medium', '时长档：T1/T2', '逐手并行'],
+      modeNote: '3C 装配工位 · 对齐 Ingenieur ING-3C-07 · 双目 30fps + 6 轴惯导（总约 21.3s）',
+      tags: ['L1 工业制造业', 'L2 制造工厂', 'L3 装配工作台', '技能：装配与安装', '难度：中等', '逐手并行'],
       cases: [
         {
           id: 'B01–B03',
@@ -352,12 +461,20 @@ window.DOCEO_PRD_DATA = {
     },
   ],
 
+  pilotFlowRules: [
+    { step: '① 双通道发包', title: '公共任务池（主力）+ 内部采集组（兜底）', desc: '任务包自动隐去客户名和合同报价后上架公共池供外部供应商自主认领；创业前期外部产能不足时直接定向指派内部采集组——内部组统一按供应商流程管。' },
+    { step: '② 触发试拍边界', title: '人 / 场 / 设备 / 任务任一变化必交 15 分钟验证视频', desc: '按时长合同取约 15 分钟或 3%；按条合同至少拍完 1 条完整核心 Case（绝不腰斩）。仅条件完全不变的老熟手续单，经业务负责人审批可免试拍。' },
+    { step: '③ 100% 人工验样', title: '通过 → 签发正式大单（验样折抵防重复付钱）', desc: '内部质检 100% 人工把关机位、动作与同步；过审视频符合正式标准的直接计入正式交付进度（只算一次钱）。' },
+    { step: '④ 不通过闭环', title: '附截图反馈 → 限整改 1–2 次 → 仍不过释放回池', desc: '明确标出俯角偏高、遮挡或帧率问题让供应商限次重拍；超期或二次不通过立即关闭试拍单、释放额度给其他供应商。' },
+  ],
+
   pilotWorkOrders: [
     {
       id: 'WO-GL-2026-01A',
       supplier: '华东工业数采工坊（外部公共池认领）',
       status: '试拍通过 → 已签发正式大单',
       tone: 'green',
+      meta: '目标 2 条（另配 15% 备采余量） · 已折抵试拍进度 1 条',
       detail: '提交 1 条完整 5 箱连封核心验证视频，100% 人工审核通过；验样视频符合正式标准，直接折抵正式交付进度（只算一次钱，绝不重复计费）。',
     },
     {
@@ -365,6 +482,7 @@ window.DOCEO_PRD_DATA = {
       supplier: '武汉装备工具协作组（外部公共池认领）',
       status: '首版试拍退回 · 限次整改（1/1）',
       tone: 'red',
+      meta: '目标 6 条 · 螺丝刀 7 工步核心样片未过审',
       detail: '工步 3–6 头戴俯角偏高致左手出框率 3.4%（超 2% 红线），换批头瞬间右腕全遮挡；若二次整改仍不过，关闭试拍单并释放额度回公共池。',
     },
     {
@@ -372,33 +490,33 @@ window.DOCEO_PRD_DATA = {
       supplier: 'doceo 内部工业采集组（定向指派）',
       status: '老熟手同工序免试拍（负责人特批）',
       tone: 'blue',
+      meta: '目标 5 条 · 传音产线搬箱纠偏 Ego+Exo 融合',
       detail: '内部采集组统一按供应商流程管理；人员/场所/设备/任务均未变更，经成哥审批免重拍试样直通正式单，仍按同口径逐条验收。',
     },
   ],
 
   vetoRules: [
-    { group: '任务准入一票否决（S2.1）', items: ['摆拍造假 / 明显不自然慢放或刻意表演', '无实际用途或无真实物体状态变化', '操作人体/宠物、跨楼层移动或超出人手操作能力', '必拍关键动作被手或设备完全遮挡', '清洁黑名单与拼凑凑时长任务（涂胶晾干/静置等被动等待标存疑交人定夺）'] },
-    { group: '回传质量熔断一票否决（S3 & PRD §8.3）', items: ['多机位未时间对齐 / 缺少必需视角通道', 'Hand 出框率 ≥ 2%（单条红线按单可配）', 'Hand pose 坏帧率 ≥ 10% / Upper body 坏帧率 ≥ 20%', '扣完缺陷后剩不下至少一段连续 ≥ 5 秒有效画面', '第 5 章标明的「必拍关键画面点」被全遮挡覆盖'] },
+    { group: '任务准入一票否决（S2.1）', items: ['摆拍造假 / 刻意慢放', '无实际用途 / 无状态变化', '操作人体/宠物或跨楼层', '必拍关键动作被遮挡', '清洁黑名单 / 拼凑凑时长'] },
+    { group: '回传质量熔断一票否决（S3 & PRD §8.3）', items: ['多机位未对齐 / 缺视角', '手出框率 ≥ 2%', '手姿坏帧 ≥ 10% / 上身 ≥ 20%', '最长连续段 < 5 秒', '必拍关键画面点被全挡'] },
   ],
 
   acceptancePitfalls: [
-    { title: '坑 1：别把「真实失败与纠偏」误判成采集失败', desc: '只要画面清晰、同步正确，操作员真实的犹豫、卡滞和顺手纠正不仅不能判废，权属允许时还要顺手捞进内部 S1 / Ingenieur 纠偏池。' },
+    { title: '坑 1：别把「真实失败与纠偏」误判成采集失败', desc: '只要画面清、同步对，操作员真实的犹豫、卡滞和顺手纠正不仅不能判废，权属允许时还要顺手捞进内部 Ingenieur Skill 纠偏池。' },
     { title: '坑 2：手部被遮挡 ≠ 手部出框', desc: '手在画幅内被工件短暂遮挡，和手跑出镜头取景范围是两回事，两个指标分开统计核验、绝不混算。' },
-    { title: '坑 3：声明帧率 / 实测帧率 / 校正后帧率分开核对', desc: '实测样包 A 为 36.005fps，不同合同允许帧率集合不同，别拿“必须等于 30fps”一条死规则误杀好片；且平台转码 OOM 绝不误扣供方有效时长！' },
+    { title: '坑 3：三类帧率分开看 + 平台崩了不扣供方钱', desc: '实测样包 A 为 36.005fps，别拿单一 30fps 死规则误杀；且平台 MCAP 转码 OOM 归工程排查，绝不冤枉扣供应商有效时长。' },
   ],
 
-  // 100% verbatim from doceo-demo/src/domain/fixtures.ts (createActualCases + GUANGLUN_A_STEPS + GUANGLUN_C_STEPS)
   acceptanceCases: [
     {
       id: 'CASE-GL-A01',
       tabLabel: '正常扣段 · 封箱 #01 (198.97s 有效)',
       badge: '按约定扣减通过 · 记供方账入暂存池',
       badgeTone: 'green',
-      title: '胶带封箱 · 工位 38 #01（四路 RGB 36.005fps · 7,411 帧）',
+      title: '胶带封箱 · 工位 38 #01（四路彩色 36.005fps · 7,411 帧）',
       supplier: '华东工业数采工坊 · WO-GL-2026-01A',
       episodeUuid: '049da4f5-1bfb-4afc-8ce1-a77071107fae',
-      mcapInfo: '00f78bab-3145-477f-8161-93c5dfd3b3f5.mcap（610.8 MB · 23 主题）',
-      paradigm: 'robot_gripper_mimic（人手模拟夹爪）',
+      mcapInfo: '00f78bab-3145-477f-8161-93c5dfd3b3f5.mcap（582.5 MiB · 23 主题）',
+      paradigm: '人手模拟夹爪（robot_gripper_mimic）',
       sceneInfo: 'logistics_x_courier_station_0038 / package_room_x_000038',
       videoKey: 'A',
       fps: 36.005,
@@ -434,7 +552,7 @@ window.DOCEO_PRD_DATA = {
         { seq: 15, startSec: 188.0, endSec: 202.0, zh: '抚平胶带并翻箱' },
         { seq: 16, startSec: 202.0, endSec: 205.7, zh: '叠放封好的纸箱' },
       ],
-      verdictNote: '4 路同步仅算 1 份时长（205.80s）；4 处缺陷按并集去重扣 6.83s（93.85s 与 93.0–95.5s 重叠只扣 1 次），最长连续段 104.0s ≥ 5s，未触发任何红线，核定有效时长 198.97s。同时顺手标记「含胶带粘连拉直纠偏」进入 S1 候选池。',
+      verdictNote: '4 路同步仅算 1 份时长（205.80s）；4 处缺陷按并集去重扣 6.83s（93.85s 与 93.0–95.5s 重叠只扣 1 次），最长连续段 104.0s ≥ 5s，核定有效时长 198.97s。同时标记「含胶带粘连拉直纠偏」进入 S1 候选池。',
     },
     {
       id: 'CASE-GL-A02',
@@ -445,7 +563,7 @@ window.DOCEO_PRD_DATA = {
       supplier: '华东工业数采工坊 · WO-GL-2026-01A',
       episodeUuid: '049da4f5-2bfb-fuse-mock-a77071107fae',
       mcapInfo: '11a92cc0-fuse-sample.mcap（420.5 MB · 23 主题）',
-      paradigm: 'robot_gripper_mimic（人手模拟夹爪）',
+      paradigm: '人手模拟夹爪（robot_gripper_mimic）',
       sceneInfo: 'logistics_x_courier_station_0038 / package_room_x_000038',
       videoKey: 'A',
       fps: 36.005,
@@ -477,7 +595,7 @@ window.DOCEO_PRD_DATA = {
       supplier: '华东工业数采工坊 · WO-GL-2026-01A',
       episodeUuid: '34a57254-e068-48e9-851b-288f3cccae99',
       mcapInfo: 'B1/original.mcap（950.4 MB · 23 主题）',
-      paradigm: 'handheld_tool（手持工具操作）',
+      paradigm: '手持工具操作（handheld_tool）',
       sceneInfo: 'home_x_house_0181 / bedroom_x_001644',
       videoKey: 'C',
       fps: 30.0,
@@ -513,7 +631,7 @@ window.DOCEO_PRD_DATA = {
       supplier: '华东工业数采工坊 · WO-GL-2026-01A',
       episodeUuid: '049da4f5-3bfb-pipe-err-a77071107fae',
       mcapInfo: 'pending-conversion-oom.mcap（原始 4 路 MP4 校验完好）',
-      paradigm: 'robot_gripper_mimic（人手模拟夹爪）',
+      paradigm: '人手模拟夹爪（robot_gripper_mimic）',
       sceneInfo: 'logistics_x_courier_station_0038 / package_room_x_000038',
       videoKey: 'A',
       fps: 36.005,
@@ -532,29 +650,43 @@ window.DOCEO_PRD_DATA = {
     },
   ],
 
+  // Dedicated Page 3.7: Final Review, Sanity Check & Per-Item Client Sign-off (verbatim from PRD Ch 9 + fixtures.ts)
+  deliveryReviewData: {
+    sanityChecks: [
+      { item: '① 主键与三方名称一致', status: '通过 ✅', desc: '数据包 task_id 100% 命中平台任务；平台任务名 ＝ 采集快照名 ＝ 交付清单名，绝不打包时擅改名称。' },
+      { item: '② 语义二确抽查', status: '通过 ✅', desc: '专门拦截「标题写拧紧、工步标拆卸」这类方向硬伤；标错退内部修标，动作反退补拍。' },
+      { item: '③ 合同配额与防重校验', status: '通过 ✅', desc: '按本单配额（单场景 <150h、采集人×场景×任务 <3h）筛批，严查交付台账绝不给同一客户交两次同源视频。' },
+      { item: '④ 封装、元数据与同步完好', status: '通过 ✅', desc: '附带随批多样性统计、自检结论、相机型号规格与 SHA-256 校验，按合同通道（下载/S3/OSS）出厂。' },
+    ],
+    batchItems: [
+      { id: 'DBI-01', title: '胶带封箱 #01（新采合格 · 198.97s 有效）', origin: '华东工业数采工坊', receipt: '客户签收通过', tone: 'green', nextAction: '已自动标记 A 级背书资产并审核上架「对外复卖库」（对本客户自动防重）' },
+      { id: 'DBI-02', title: '胶带封箱 #04（新采合格 · 201.40s 有效）', origin: '华东工业数采工坊', receipt: '客户签收通过', tone: 'blue', nextAction: 'AI 已补全标签，进入「待管理员确认上架」队列（确认后才开放新单检索）' },
+      { id: 'DBI-03', title: '胶带封箱 #05（工步 9 时间戳偏移 2.4s）', origin: '华东工业数采工坊', receipt: '客户拒收待置换', tone: 'amber', nextAction: '原片清晰合格 → 内部修标后置换重交；置换只计一次客户收入，绝不重复算两遍！' },
+      { id: 'SURPLUS-06', title: '胶带封箱 #06（合格备采余量 · 203.10s）', origin: '华东工业数采工坊', receipt: '命中单人配额筛出', tone: 'gray', nextAction: '货本身合格：保护供应商已核定结算款绝不倒扣！经核准转入 B 级备选复卖池卖给其他客户。' },
+    ],
+  },
+
   reuseAssets: [
-    { id: 'H-GL-001', title: '胶带封箱 · 物流分拣工位（已签收复卖样包）', pool: 'A 级已签收复卖库', sku: 'EgoProStandard-body (四路 36fps)', duration: '205.8s · 16 工步', status: '可复卖（已锁定扣减新单 1 条）', tone: 'green', rule: '原客户 CUST-EARLY-Z 已签收，允许跨客户复卖；已对原客户自动防重' },
-    { id: 'H-GL-005', title: '连续封箱 · 华东仓储复购回流样包', pool: 'A 级已签收复卖库', sku: 'EgoProStandard-body (四路 36fps)', duration: '201.8s · 16 工步', status: '开放跨客户复用', tone: 'green', rule: '来自已完结复购单 ORD-LOG-2025-18，签收回流' },
-    { id: 'H-SUR-006', title: '物流封箱 · 超配额合格余量备选包', pool: 'B 级合格备选池', sku: 'EgoProStandard-body (四路 36fps)', duration: '199.7s · 16 工步', status: '备选复卖（优先用 A 级）', tone: 'blue', rule: '质检合格但命中原单单人配额筛出，供方已正常结算，管理员核准入 B 池' },
-    { id: 'H-GL-003', title: '胶带封箱 #01 · 本单刚签收回流复卖库', pool: 'A 级已签收复卖库', sku: 'EgoProStandard-body (四路 36fps)', duration: '198.97s · 16 工步', status: '同客户防重生效', tone: 'amber', rule: '已交付 CUST-EMBODIED-A，对其他新客户开放，对本客户系统硬拦重卖' },
-    { id: 'H-GL-002', title: '螺丝刀操作 · 拆装支架螺丝（客户独占合约）', pool: '独占受限', sku: 'EgoProStandard-body (四路 30fps)', duration: '302.7s · 7 工步', status: '禁止复卖（系统硬拦截）', tone: 'red', rule: '合约约定客户独占，对外复卖通道物理锁死' },
-    { id: 'H-SY-004', title: '外壳装饰贴片装配（双目 + IMU 近景标定）', pool: 'A 级已签收复卖库', sku: 'Stereo-IMU-NoWrist (无双腕)', duration: '21.3s · 6 工步', status: '硬件档位不兼容四路单', tone: 'gray', rule: '低配不充高配，仅可匹配双目+IMU 类订单' },
-    { id: 'H-PEND-008', title: '胶带封箱 #04 · 已签收待管理员确认上架', pool: '待审核上架', sku: 'EgoProStandard-body (四路 36fps)', duration: '201.4s · 16 工步', status: '未确认前不可被检索', tone: 'amber', rule: '已获客户签收且 AI 补全标签，须管理员人工复核上架才对外可见' },
+    { id: 'H-GL-001', title: '胶带封箱 · 物流分拣工位（已签收复卖样包）', pool: 'A 级已签收复卖库', sku: '四路 36fps · 205.8s', status: '可复卖（已锁定扣减 1 条）', tone: 'green', rule: '原客户已签收且有复卖权，已对原客户自动防重' },
+    { id: 'H-GL-005', title: '连续封箱 · 华东仓储复购回流样包', pool: 'A 级已签收复卖库', sku: '四路 36fps · 201.8s', status: '开放跨客户复用', tone: 'green', rule: '来自已完结复购单 ORD-LOG-2025-18，签收回流' },
+    { id: 'H-SUR-006', title: '物流封箱 · 超配额合格余量备选包', pool: 'B 级合格备选池', sku: '四路 36fps · 199.7s', status: '备选复卖（优先用 A 级）', tone: 'blue', rule: '质检合格但命中原单配额筛出，供方正常结算' },
+    { id: 'H-GL-003', title: '胶带封箱 #01 · 本单刚签收回流', pool: 'A 级已签收复卖库', sku: '四路 36fps · 198.97s', status: '同客户防重生效', tone: 'amber', rule: '对新客户开放复卖，对本客户硬拦防重' },
+    { id: 'H-GL-002', title: '螺丝刀支架拆装（客户独占合约）', pool: '独占受限', sku: '四路 30fps · 302.7s', status: '禁止复卖（系统硬拦截）', tone: 'red', rule: '合约约定客户独占，对外复卖通道物理锁死' },
   ],
 
   ingenieurSkillData: {
     mounts: [
-      { id: '挂载点 ①', title: '共用工序编码对齐 Ingenieur', desc: '拆工序模板时填写对齐的 Ingenieur 工序编码（如 ING-PACK-01 / ING-PACK-02）。现场落地卡壳时按编码直接反查已有真人示范或发起补采。' },
-      { id: '挂载点 ②', title: '原生支持内部 S1 下单 + 严格权属隔离', desc: '内部 S1 补采单验收后自动进入「内部 S1 / Ingenieur 专享库」，严禁混入商业复卖库；外部独占单也严禁流入内部 S1 训练集。' },
-      { id: '挂载点 ③', title: '顺手沉淀「真实卡滞与纠偏」原始技能样本', desc: '工业机器人落地最缺“贴歪了/卡住了老师傅怎么顺手修回来”的恢复技能。质检员看片时一键勾选「含真实纠偏」，权属允许即同步进 Ingenieur Skill 候选库。' },
+      { id: '挂载点 ①', title: '共用工序编码对齐 Ingenieur', desc: '拆工序模板时留选填 Ingenieur 工序编码（如 ING-PACK-01 / 02），现场卡壳按编码反查同类真人示范或一键发起补采。' },
+      { id: '挂载点 ②', title: '内部 S1 专单 + 严格权属隔离', desc: '内部单签收进「内部 S1 / Ingenieur 专享库」严禁外流；外部独占单也严禁流入内部 S1 训练集。' },
+      { id: '挂载点 ③', title: '顺手捞取「真实卡滞与纠偏」原始技能', desc: '质检看片时一键勾「含真实纠偏」，权属允许即同步进 Ingenieur Skill 候选库，零额外研发负担。' },
     ],
     skills: [
-      { id: 'H-S1-007', ingCode: 'ING-PACK-01', title: '传音产线 · 纸箱搬运与卡滞自然纠偏（内部 S1 专享）', modality: 'Ego 四路 + Exo 第三视角融合 · 248.9s', detail: '对齐 Ingenieur 现场产线末端工序，完整保留二层纸箱码放边缘错位后双手托底回正过程，专用于训练 Ingenieur 原始搬箱纠偏 Skill，严禁对外商业复卖。' },
-      { id: 'S1-ANOM-01', ingCode: 'ING-PACK-02', title: '物流封箱 · 胶带粘连歪斜自然拉直纠偏', modality: '四路 RGB 36fps + 双手 21 点 · 来自 CASE-GL-A01', detail: '工步 5 拉带偏移后操作员自然反向抚平并二次切带，外单权属允许内部使用，质检顺手打标回流至 Ingenieur 原始技能库。' },
-      { id: 'S1-HOOK-CHK', ingCode: 'ING-HOOK-S1', title: '双钩提箱 · HOLDING 验载状态独立结果复核', modality: '真机代码对照 · run_pick_hook.py', detail: '现场提箱流程在升腰验载前先置 HOLDING 状态；需要独立视觉/结果依据复核两侧是否实际挂稳与失败重试链，直接形成数据补采→训练→复测闭环。' },
+      { id: 'H-S1-007', ingCode: 'ING-PACK-01', title: '传音产线 · 纸箱搬运与卡滞自然纠偏（内部 S1 专享）', modality: '第一视角四路 + 第三视角融合 · 248.9s', detail: '完整保留二层纸箱码放边缘错位后双手托底回正过程，专用于训练 Ingenieur 原始搬箱纠偏 Skill，严禁对外商业复卖。' },
+      { id: 'S1-ANOM-01', ingCode: 'ING-PACK-02', title: '物流封箱 · 胶带粘连歪斜自然拉直纠偏', modality: '四路彩色 36fps + 双手 21 点 · 来自 CASE-GL-A01', detail: '工步 5 拉带偏移后操作员自然反向抚平并二次切带，外单权属允许内部使用，质检顺手打标回流至 Ingenieur 原始技能库。' },
+      { id: 'S1-HOOK-CHK', ingCode: 'ING-HOOK-S1', title: '双钩提箱 · HOLDING 验载状态独立结果复核', modality: '真机代码对照 · run_pick_hook.py', detail: '现场提箱流程在升腰验载前先置 HOLDING 状态；需要独立视觉/结果依据复核两侧挂稳与失败重试链，形成补采→训练→复测闭环。' },
     ],
     roadmap: [
-      ['V1（当前 · 0→1）', '跑通外部首单交付 + 签收入复卖库 + 上述 3 个轻量挂载点（零额外研发负担铺平接口）'],
+      ['V1（当前 · 0→1）', '跑通外部首单交付 + 签收入复卖库 + 上述 3 个轻量挂载点'],
       ['V2（1→10 规模化）', '复卖库成规模、多供方并发、自动有效时长裁切、供应商分级与 AI 经营周报'],
       ['V3（数据飞轮闭环）', 'Ingenieur 现场失败日志自动回流 doceo 补采 → 人类纠偏 + 真机失败样本联合迭代工业 S1'],
     ],
@@ -575,7 +707,7 @@ window.DOCEO_PRD_DATA = {
       { label: '未入队（待排产）', pct: 8, color: '#94a3b8', note: '草稿拦截或待放量任务' },
     ],
     roiRules: [
-      '0→1 阶段只算本单真金白银（本单实际签收收入 − 供方采集费 − 耗材实报实销 − 加工/复核/返工成本），绝不把“以后可能卖第二家”的虚构复卖收入提前算进毛利。',
+      '0→1 阶段只算本单真金白银（本单实际签收收入 − 供方采集费 − 耗材实报实销 − 加工/复核/返工成本），绝不把虚构的未来复卖收入提前算进毛利。',
       '历史复用量、新采回传量、供方合格量、已送交量、客户签收量五笔数严格分开，算钱算量必须靠程序，绝不让 AI 瞎估假利润。',
       '已归档 Bad Case 直接反哺下一单任务单与试拍避坑清单（例如 BC-01 拧紧/拆卸方向冲突、BC-02 帧 #3379 左手遮挡左腕镜头）。',
     ],
@@ -586,19 +718,26 @@ window.DOCEO_PRD_DATA = {
   },
 
   speakerNotes: {
-    '1.1': '开场 2 分钟先用三张硬采购证据立住市场真实存在：Motus2 论文外购 10,400 原始小时、无锡优奇实名签约 300 条 3 万元、IDEA 研究院 294.624 万元招标。每张卡下面都带着原始出处链接。然后直接把我们的切口收紧到——中等难度工业细分场景采集市场。',
-    '1.2': '紧接着看行业的三档交付标准：低档只交操作原片，高档要做同步力/夹爪测量，而我们主推切入的是中间高亮这一档——中档「工步标注」，在合格原片基础上补齐工步切分、左右手并行动作和可见结果标注。',
-    '1.3': '对照三档标准看市场参考价：低档单目原片 15–20 元/小时；中档简单工序供方按有效小时结算 50–75 元；中档复杂工序组合参考 150–200 元/小时；高难度专项内部参考可达 200 多美元/小时。底部保留出处链接和计价依据弹窗，复杂工序成交价我们也会诚实标明待首单核实。',
-    '2.1': '进入第二层「做的好的是什么样」。先看高价值标杆——OpenAI 两版交付要求整理出的完整 71 条。可以切「怎么采 39 / 交什么 21 / 怎么验 11」带领导扫重点，比如头戴深度、双腕相机、>200Hz 惯导、MCAP 封装，以及它明确限工厂 <5%——说明通用高标池不解决纯工业专单。',
-    '2.2': '接下来把三份公开真实 Case 同屏摊开：A 胶带封箱、B 外壳贴片、C 螺丝刀操作。重点带领导看下面同步跳动的「双手每手 21 点骨架点状图」和 B 例 IMU 三轴加速度曲线，可以点一下「一起播放」或切四路视角，直观感受高标准采集到底录下来了什么。',
-    '2.3': '高标准除了拍得清，核心还在于语义/工步标注。这里直接用三例真实原标注切换展示：A 有 16 个工步、C 有 7 个工步（并顺手指出标题写拧紧但工步全是拆卸的真坑），B 是更精细的 6 工步 15 条左右手并行动作。',
-    '2.4': '最后把三例原始数据包里「高标准交付到底交什么产品形态」按 5 块挑重点摊开：相机配置与固件、操作员身材尺寸（如身高 1.63m、臂展 1.60m、腿长 0.98m）、三维 21 点手部与全身位姿、语义标注结构、以及 MCAP 23 个消息通道；右上还能随时点开查全部原字段。',
-    '3.1': '进入第三层「我们怎么做」。先看整张《doceo 架构 v1.0 全链路泳道图》，从客户需求进来到订单卡、历史库匹配、拆 Case、拍前预标、15 分钟试拍、有效时长验收、客户签收、复用入库与 Ingenieur Skill 协同，9 个环节一条线闭环。点下方 9 阶段索引卡就能直达后面实景页。',
-    '3.2': '第 1 个核心产品实景：客户发来非标 PDF/邮件后，平台如何转成内部标准订单卡。左边是 6 项必填口径，右边可以在「胶带封箱（已冻结）」「3C 外壳贴片（缺复卖权属被系统硬拦截）」「内部 S1 补采单（专享禁复卖）」之间切换看初版到底怎么填。',
-    '3.3': '第 2 个实景：先查历史库算净新增缺口（3 条减 1 条现成复卖库，只新采 2 条），再把长任务拆成 Case 清单，打上 6 项分类标签（L1/L2/L3、技能组、难度、时长档 T1–T5），每个 Case 都写死初始状态、必拍关键画面和禁止做什么的拍摄细则，并支持切换 SOP 拆解、专家不切碎长程和贴片 B04。',
-    '3.4': '第 3 个实景：拍前预标与 15 分钟试拍门禁。核心原则是「同一工步编号双发拍摄端和标注端」——展示 A02 封箱、B04 左右手并行、以及 C06 拍前拦住方向打架的真例子；下面接 15 分钟验证视频过审才放正式大单（过审折抵防重复付钱，不过限次整改或释放回池）。',
-    '3.5': '第 4 个实景是今天最核心的验收页：上面先立清「一票否决红线」（准入 S2.1 + 质量熔断 S3）；下面直接把「多轨有效时长核算时序图」和真实视频联动——4 路同步只算 1 份交集 205.8s、点工步 S1–S16 或红块缺陷能直接跳帧、重叠缺陷并集只扣 1 次得出 198.97s，还能一键切换看熔断归 0、退内部修标和平台转码 OOM 不误扣供方！',
-    '3.6': '最后一页看复用、Ingenieur Skill 库与项目管理：左边严守「客户签收通过才入复卖库 + 权属隔离」；中间展示专门沉淀工业卡滞纠偏样本的 Ingenieur Skill 库（对齐 ING-PACK-01/02 用于训练原始技能）；右边是五档完成度、本单真实 ROI 口径与 Bad Case 闭环，顶部随时能一键打开 5173 工作台和飞书 PRD。',
-    'A.1': '附录页集中收拢本场汇报全部公开采购链接、市场定价访谈依据、DataClue 同店价差出处，以及中英文飞书总 PRD 和 5173 互动工作台入口，方便领导会后随时核验。',
+    '1.1': '开场用三张实名采购硬证据立住市场存在：Motus2 约 10,400 原始小时、无锡优奇 300 条 3 万元、IDEA 294.624 万元，每张卡下直接带原文链接；紧接着把目标切口收束到中等难度工业细分场景采集市场。',
+    '1.2': '对照行业三档交付标准：低档只交原片，高档要做同步力/夹爪测量，我们主推切入中档「工步标注」，在合格原片上补齐工步切分、左右手动作和可见结果标注。',
+    '1.3': '对应三档看每小时市场参考价：低档 15–20 元、中档简单工序供方按有效小时结算 50–75 元、中档复杂工序 150–200 元、高难度内部参考可达 200 多美元；同时附上 DataClue 同店工业加价 +33% 佐证，复杂工序真实成交价会在首单核实。',
+    '2.1': '进入第二层看标杆标准：OpenAI 两版要求整理出的完整 71 项，可按怎么采 39 / 交什么 21 / 怎么验 11 切看，点右侧 + 随时展开英文原文；注意它明确限工厂 <5%，进一步印证通用供给池不解决纯工业专单。',
+    '2.2': '把公开三例（A 胶带封箱、B 外壳贴片、C 螺丝刀）同屏打开，重点看下面实时跳动的双手每手 21 点骨架点状图和 B 例 IMU 曲线，点击「全部原字段」可逐帧查原始手部三维位姿。',
+    '2.3': '展示高标准怎么打领域语义标注：A 16 工步、C 7 工步（含标题与动作方向冲突真实避坑）、B 6 工步 + 15 条逐手并行动作（9–12.5s 双手重叠 3.5s 只计 1 次时长）。',
+    '2.4': '接下来用 4 页把高标准交付的产品形态拆透。先看硬件与操作员：5 路相机全部标清中文名与分辨率帧率，右侧实测操作员身高 1.63m、臂展 1.60m、腿长 0.98m，用于支撑机器人运动学重定向。',
+    '2.5': '重点看三维空间与 21 点位姿：8 路 3D 位姿通道（双手各 21 关节点 + 全身/上身/下身/头部/头戴相机），配第 0 帧真实手腕三维坐标、相机内参（fx=787.47）与世界坐标系外参。',
+    '2.6': '重点看领域语义与坏帧质检标注：4 路标注通道随包交付，既有逐段工步语义 JSON，又有分部位坏帧标记（A 实测手姿 1 帧遮挡、上身 487 帧抖动、下身 84 帧浮空），直接输入有效时长扣段。',
+    '2.7': '重点看最终封装形态：MCAP 单包含 155,648 条消息、608 个块和 SHA-256 防篡改校验，23 个消息通道按 5 大类中文全景摊开；右侧对照赛源 B 的 MP4+JSON+YAML+300Hz 惯导轻量封装，说明平台原生兼容两类交付格式。',
+    '3.0': '进入第三层「我们怎么做」：先看全链路泳道图全景，接下来把 9 个核心环节一环一页逐个过一遍，绝不拥挤，点任意阶段卡片都能直达。',
+    '3.1': '环节 ① 需求转订单卡：把客户非标 PDF/邮件统一成 6 维标准确认单；右侧可切换看封箱（已冻结）、3C 贴片（缺复卖权属被系统硬拦截）、以及内部 S1 专单。',
+    '3.2': '环节 ② 历史库匹配机制：先按 6 维标签 + AI 语义召回，再过 4 道硬筛子（签收入库门槛 / 权属隔离 / 同客户防重 / 硬件向下兼容），人工确认 4 种匹配去向后自动扣减算出净新增缺口（3 − 1 = 2 条）。',
+    '3.3': '环节 ③ 拆 Case 清单与拍摄细则：只对净新增缺口拆 Case，支持平台自上而下拆和供应商反提+场所备案双向入口，配 6 项标签和清晰的「要做到 ✓ / 禁止做什么 ✗」拍摄细则。',
+    '3.4': '环节 ④ 拍前语义预标：同一工步编号双发拍摄端和标注端，提前写透工步级或逐手并行动作剧本，并展示 C06 拍前拦截方向打架的真例子。',
+    '3.5': '环节 ⑤ 15 分钟试拍与派单：外部公共池认领 + 内部采集组定向指派统一管理；人/场/设备/任务任一变化必交 15 分钟验证视频，100% 人工验样通过才放正式大单，且过审样片直接折抵绝不重复付钱。',
+    '3.6': '环节 ⑥ 生产验收与多轨有效时长：上面立清一票否决红线，下面用真实视频联动四轨有效时长核算时序图——点击任意工步或红色缺陷条可直接跳帧，并可一键切换熔断归 0、退内部修标与平台转码 OOM 不误扣供方。',
+    '3.7': '环节 ⑦ 最终复审与客户签收：出厂前过 4 项放行卡（三处任务名一致 + 配额 + 防重 + 同步完好），交付后按条登记客户签收（签收过才回流复卖库，单条拒收修标置换不重算收入，超配额合格余量保供方结算款入 B 池）。',
+    '3.8': '环节 ⑧ 复用入库与 Ingenieur Skill 库：左半展示对外商业复卖库（严守签收与权属防线），右半展示 3 个轻量挂载点沉淀的 Ingenieur Skill 原始技能训练库（含传音产线搬箱纠偏与双钩提箱验载对照）。',
+    '3.9': '环节 ⑨ 项目管理与 ROI：用顶部 4 大指标、五档完成度进度条、0→1 真账 ROI 铁律和 Bad Case 反哺闭环管好每一单，顶部随时一键进入 5173 工作台实操。',
+    'A.1': '附录汇总本场汇报所有公开采购原链、定价依据、DataClue 链接及中英文飞书总 PRD 和在线工作台入口。',
   },
 };

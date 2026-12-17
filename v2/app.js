@@ -18,50 +18,52 @@
     { id: 4, code: '附录', name: '引用资料' },
   ];
 
+  // 21 clean, spacious, zero-crowd pages:
+  // Layer 1 (3) + Layer 2 (7: OpenAI + 3 cases + Semantic + 4 concrete deliverable views) + Layer 3 (10: overview + 9 stages 1-per-page) + Appendix (1)
   const PAGES = [
-    { id: '1.1', layer: 1, title: '谁在买数据', pace: '00:00 – 02:00', source: '原站 0.2 谁会买 · 公开实名采购台账' },
-    { id: '1.2', layer: 1, title: '三档标准', pace: '02:00 – 03:30', source: '原站 1.2 三档交付标准 · 12 维对照表' },
-    { id: '1.3', layer: 1, title: '三档价格', pace: '03:30 – 05:00', source: '原站 1.4 市场参考价 · 访谈与采购公告' },
-    { id: '2.1', layer: 2, title: 'OpenAI 交付标准', pace: '05:00 – 08:00', source: '原站 OpenAI 两版高规格要求 · 71 项原件' },
-    { id: '2.2', layer: 2, title: '公开三例与手部点状图', pace: '08:00 – 11:30', source: '原站 3.2 三例同看 · 实拍视频 + 21 点骨架' },
-    { id: '2.3', layer: 2, title: '领域语义标注', pace: '11:30 – 13:00', source: '原站工步与动作原标注 · PRD 第 6 章 §6.3' },
-    { id: '2.4', layer: 2, title: '高标准交付形态', pace: '13:00 – 15:00', source: '三例原始 metadata + 23 通道 MCAP 实测字段' },
-    { id: '3.1', layer: 3, title: '全链路产品架构', pace: '15:00 – 17:00', source: 'doceo 架构 v1.0 全链路泳道图 · PRD 第 1 章' },
-    { id: '3.2', layer: 3, title: '订单卡标准', pace: '17:00 – 19:00', source: 'PRD 第 3 章 §3.2 + Demo 真实样单规格' },
-    { id: '3.3', layer: 3, title: '查库与拆 Case 清单', pace: '19:00 – 21:30', source: 'PRD 第 4–5 章 + 光轮标签体系 + Demo 拆解' },
-    { id: '3.4', layer: 3, title: '拍前预标与试拍', pace: '21:30 – 23:30', source: 'PRD 第 6–7 章 + 原站 F4 预标 + Demo 工单' },
-    { id: '3.5', layer: 3, title: '验收与有效时长', pace: '23:30 – 26:30', source: 'PRD 第 8 章 + 光轮 S2.1/S3 + Demo 四轨时序图' },
-    { id: '3.6', layer: 3, title: '复用·Skill库·监控', pace: '26:30 – 29:00', source: 'PRD 第 4/9/10/13 章 + Ingenieur 协同 + Demo' },
-    { id: 'A.1', layer: 4, title: '引用材料总汇', pace: '29:00 – 30:00', source: '全部外部采购链接、价格依据与中英飞书 PRD' },
+    { id: '1.1', layer: 1, title: '谁在买数据', pace: '00:00 – 01:40', source: '原站 0.2 谁会买 · 公开实名采购台账' },
+    { id: '1.2', layer: 1, title: '三档标准', pace: '01:40 – 03:10', source: '原站 1.2 三档交付标准 · 12 维对照表' },
+    { id: '1.3', layer: 1, title: '三档价格', pace: '03:10 – 04:40', source: '原站 1.4 市场参考价 · 访谈与同店价差' },
+
+    { id: '2.1', layer: 2, title: 'OpenAI 标准', pace: '04:40 – 07:10', source: '原站 OpenAI 两版高规格要求 · 71 项原件' },
+    { id: '2.2', layer: 2, title: '三例与手部点状图', pace: '07:10 – 09:40', source: '原站 3.2 三例同看 · 实拍视频 + 21 点骨架 + 全原字段' },
+    { id: '2.3', layer: 2, title: '领域语义标注', pace: '09:40 – 11:00', source: '原站工步与动作原标注 · PRD 第 6 章 §6.3' },
+    { id: '2.4', layer: 2, title: '设备与身材', pace: '11:00 – 12:00', source: '三例原始 /session/metadata 实测设备与人体尺寸' },
+    { id: '2.5', layer: 2, title: '三维 21 点位姿', pace: '12:00 – 13:10', source: 'A/C 样本实测 8 路 3D 位姿 + 相机内外参矩阵' },
+    { id: '2.6', layer: 2, title: '语义与坏帧标注', pace: '13:10 – 14:10', source: 'A/C 样本 4 路标注通道 + 实测坏帧明细' },
+    { id: '2.7', layer: 2, title: 'MCAP 23 通道封装', pace: '14:10 – 15:10', source: 'A 样本 155,648 消息 MCAP + 赛源 B 轻量包对照' },
+
+    { id: '3.0', layer: 3, title: '全链路总览', pace: '15:10 – 16:30', source: 'doceo 架构 v1.0 全链路泳道图 · PRD 第 1 章' },
+    { id: '3.1', layer: 3, title: '订单卡', pace: '16:30 – 18:00', source: 'PRD 第 3 章 §3.2 + Demo 真实样单规格' },
+    { id: '3.2', layer: 3, title: '历史匹配', pace: '18:00 – 19:30', source: 'PRD 第 4 章 + Demo 四道硬筛规则引擎' },
+    { id: '3.3', layer: 3, title: '拆 Case', pace: '19:30 – 21:00', source: 'PRD 第 5 章 + 光轮 6 项标签体系 + Demo 拆解' },
+    { id: '3.4', layer: 3, title: '拍前预标', pace: '21:00 – 22:20', source: 'PRD 第 6 章 + 原站 F4 预标 + C06 拦截反例' },
+    { id: '3.5', layer: 3, title: '试拍派单', pace: '22:20 – 23:40', source: 'PRD 第 7 章 · 公共池/内部组 + 15 分钟验证门禁' },
+    { id: '3.6', layer: 3, title: '验收时长', pace: '23:40 – 25:40', source: 'PRD 第 8 章 + 光轮 S2.1/S3 + Demo 四轨时序图' },
+    { id: '3.7', layer: 3, title: '复审签收', pace: '25:40 – 27:00', source: 'PRD 第 9 章 · 出厂自检放行卡 + 逐条签收明细' },
+    { id: '3.8', layer: 3, title: '复用与Skill', pace: '27:00 – 28:20', source: 'PRD 第 4/13 章 · 商业复卖库 + Ingenieur Skill 库' },
+    { id: '3.9', layer: 3, title: '项目与ROI', pace: '28:20 – 29:20', source: 'PRD 第 10 章 · 五档完成度 + 真账 ROI + Bad Case' },
+
+    { id: 'A.1', layer: 4, title: '引用材料总汇', pace: '29:20 – 30:00', source: '全部外部采购链接、价格依据与中英飞书 PRD' },
   ];
 
-  // App state
   const state = {
     pageIdx: 0,
-    // 2.1 OpenAI state
-    oaPhase: 'all', // all | capture | deliver | verify
+    oaPhase: 'all',
     oaTopic: 'ALL',
-    oaFilter: 'all', // all | diff | same | must
+    oaFilter: 'all',
     oaQuery: '',
     oaOpenEn: new Set(),
-    // 2.3 Semantic steps case
     semCase: 'A',
-    // 2.4 Deliverable format case
     fmtCase: 'A',
-    // 3.2 Order card index
     orderIdx: 0,
-    // 3.3 Case split tab
     splitKey: 'A_SOP',
-    // 3.4 Prelabel level tab
     preLevel: 'L1',
-    // 3.5 Acceptance case index + meta toggle
     accIdx: 0,
     accShowMeta: false,
-    // 3.6 Reuse / Skill / Monitoring tab
-    hubTab: 'reuse', // reuse | skill | monitor
   };
 
-  // Preload sample text files for Page 2.2 (exact contract of original SAMPLE_DOC)
+  // Preload sample data for Page 2.2
   const sampleCache = Object.create(null);
   let samplePreloadPromise = null;
   function preloadSamples() {
@@ -78,7 +80,6 @@
   }
   preloadSamples().catch(() => {});
 
-  // Host bridge expected by original SAMPLE_DOC iframe
   window.doceoSamples = {
     openSteps(caseId) {
       if (caseId && ['A', 'B', 'C'].includes(caseId)) state.semCase = caseId;
@@ -101,7 +102,6 @@
     },
   };
 
-  // Modal helpers
   function openModal(title, html, wide = false) {
     $('dlgTitle').textContent = title;
     $('dlgBody').innerHTML = html;
@@ -112,7 +112,6 @@
     if ($('dlg').open) $('dlg').close();
   }
 
-  // Navigation
   function goToIdx(idx) {
     if (idx < 0 || idx >= PAGES.length) return;
     state.pageIdx = idx;
@@ -162,7 +161,6 @@
     $('stage').classList.toggle('full-bleed', cur.id === '2.2');
   }
 
-  // Helper: deterministic Effective Duration calculation (verbatim from doceo-demo/src/domain/rules.ts)
   function calcEffectiveDuration(rec) {
     const [cStart, cEnd] = rec.commonInterval;
     const commonSec = Math.max(0, Number((cEnd - cStart).toFixed(2)));
@@ -242,15 +240,16 @@
     };
   }
 
-  // ==================== PAGE RENDERERS ====================
+  // ==================== LAYER 1 ====================
 
+  // 1.1 Airy, uncrowded buyer evidence + target market wedge
   function render1_1() {
     return `
-      <div class="page-head">
+      <div class="page-head" style="margin-bottom:22px">
         <div>
           <div class="eyebrow">第一层 · 为什么做 · 市场存在与细分切口</div>
           <h1>谁在买训练数据，<span>买的是什么？</span></h1>
-          <p class="sub">进厂、组织熟练工、同步多台相机，再逐条复核。模型团队要拿到一批真正可用的工业示范，必须跨过现场组织与验收门槛。</p>
+          <p class="sub">进厂、组织熟练工、同步多台相机并逐条复核——三类公开实名采购证明市场真实存在。</p>
         </div>
         <button class="btn soft" onclick="window.__openRefs()">查看全部采购依据与链接 ＋</button>
       </div>
@@ -274,31 +273,29 @@
           .join('')}
       </div>
 
-      <div class="callout-bar">
-        <b>我们的目标切口</b>
-        <span><b>中等难度工业细分场景采集市场</b>——聚焦需要复杂装配/工具示范的具身模型与工业机器人团队（避开低价内卷的家用单目原片，也避开通用大厂明确限工厂 &lt;5% 的泛化池）。先问清目标客户最近退回了哪批数据、缺了什么，补齐后愿意付多少钱。</span>
+      <div class="callout-bar" style="margin-top:22px;padding:16px 22px">
+        <b>目标切入市场</b>
+        <span><b>中等难度工业细分场景采集市场</b>——面向需要复杂装配与工具示范的具身模型及工业机器人团队；先对齐他们最近退回的批次缺什么、补齐后愿付多少钱。</span>
       </div>
 
-      <div class="grid-3" style="margin-top:14px">
-        <div class="card tight">
-          <div class="eyebrow">市场佐证 ①</div>
-          <h3>通用高标池天然排斥工厂</h3>
-          <p class="muted" style="margin:0;font-size:13.5px">OpenAI 两版公开要求均明文限制「工厂或流水线记录严格 &lt;5%」——家用泛化供给池天然不解决工业专项交付。</p>
+      <div class="proof-chips">
+        <div class="proof-chip">
+          <b>通用大厂池排斥工厂</b>
+          <span>OpenAI 两版原件均明文限制工厂/流水线 &lt;5%</span>
         </div>
-        <div class="card tight">
-          <div class="eyebrow">市场佐证 ②</div>
-          <h3>复杂工业同店加价 +33%</h3>
-          <p class="muted" style="margin:0;font-size:13.5px">DataClue 同店非独占公开价：仓储折箱原片 $20 / 标注 $30；工业螺母装配原片 $25 / 标注 $40（后附直达原链）。</p>
+        <div class="proof-chip">
+          <b>复杂工业同店加价 +33%</b>
+          <span>DataClue：仓储折箱 $20/$30 vs 工业螺母 $25/$40</span>
         </div>
-        <div class="card tight">
-          <div class="eyebrow">市场佐证 ③</div>
-          <h3>内外双轨价值清晰</h3>
-          <p class="muted" style="margin:0;font-size:13.5px">外部接工业操作定采与合规复卖跑通现金流；内部同步沉淀对齐 <b>Ingenieur</b> 与工业机器人 S1 的原始技能训练库。</p>
+        <div class="proof-chip">
+          <b>内外双轨协同沉淀</b>
+          <span>外单跑现金流，同步沉淀 <b>Ingenieur</b> / S1 技能库</span>
         </div>
       </div>
     `;
   }
 
+  // 1.2 Three-tier delivery standards
   function render1_2() {
     const rows = O.matrix;
     const head = rows[0];
@@ -319,11 +316,7 @@
             <tr>${head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>
           </thead>
           <tbody>
-            ${body
-              .map(
-                (r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`
-              )
-              .join('')}
+            ${body.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}
           </tbody>
         </table>
       </div>
@@ -331,13 +324,14 @@
     `;
   }
 
+  // 1.3 Three-tier pricing — balanced full viewport with crisp card gaps & bottom evidence row
   function render1_3() {
     return `
-      <div class="page-head">
+      <div class="page-head" style="margin-bottom:20px">
         <div>
           <div class="eyebrow">第一层 · 为什么做 · 三档市场参考价格</div>
           <h1>真人操作数据的<span>每小时参考价</span></h1>
-          <p class="sub">中档按工序难度分两类。低档和中档以人民币计价，高档以美元计价；每档标明真实出处与核算口径，重点引用材料集中收录在附录与资料库。</p>
+          <p class="sub">中档按工序难度分两类。低档和中档以人民币计价，高档以美元计价；每档标明真实出处与口径。</p>
         </div>
         <button class="btn soft" onclick="window.__openPriceProof()">计价依据与采购公告 ＋</button>
       </div>
@@ -369,14 +363,28 @@
           .join('')}
       </div>
 
-      <div class="callout-bar" style="justify-content:space-between">
-        <span><b>严谨口径提醒：</b>四档报价的交易角色、分母（原始小时 / 有效小时）与币种不同，采购链接说明真实需求、价格来源另列；中档复杂工序与高档均待首单同规格成交价核实。</span>
-        <button class="btn sm" onclick="window.__go('A.1')">查看附录完整引用链接 →</button>
+      <div class="grid-2" style="margin-top:18px">
+        <div class="card tight mint" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <div>
+            <b style="color:var(--teal);font-size:14px">同店复杂度价差佐证（DataClue 公开报价）</b>
+            <div class="muted" style="font-size:13.5px;margin-top:3px">同一数据商店非独占价：仓储折箱原片 <b>$20 / 标注 $30</b> → 工业螺母装配原片 <b>$25 / 标注 $40（+33%）</b>。</div>
+          </div>
+          <a class="btn sm" href="https://dataclue.app/datasets/manufacturing-operations" target="_blank" rel="noopener noreferrer">原价页 ↗</a>
+        </div>
+
+        <div class="card tight" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <div>
+            <b style="font-size:14px">严谨计价口径边界</b>
+            <div class="muted" style="font-size:13.5px;margin-top:3px">四档交易角色、分母（原片 / 有效小时）与币种各异；中档复杂工序与高档均待首单同规格成交价核实。</div>
+          </div>
+          <button class="btn sm" onclick="window.__go('A.1')">附录原链 →</button>
+        </div>
       </div>
     `;
   }
 
-  // Page 2.1: OpenAI 71 rules (verbatim from DOCEO_ORIGIN.openaiReq & openaiQuotes)
+  // ==================== LAYER 2 ====================
+
   const OA_PHASES = {
     all: { label: '总览', topics: null },
     capture: { label: '怎么采', topics: ['任务与人员', '相机配置', '同步与标定', '夹爪与手套', '音视频'] },
@@ -440,7 +448,6 @@
         byQuery(r)
     );
 
-    // Group visible by topic preserving order
     const grouped = [];
     const seen = new Map();
     for (const r of visible) {
@@ -583,7 +590,7 @@
     });
   }
 
-  // Page 2.2: Exact original 3-case interactive player with 21-point hand skeleton scatter plot + IMU
+  // Page 2.2: 3 public cases with 21-point hand skeleton scatter plot + FIXED '../samples/' chunk path!
   function render2_2() {
     return `
       <div class="page-head" style="margin-bottom:8px">
@@ -592,8 +599,8 @@
           <h1>公开三个 Case 集中展示：<span>多视角视频 + 双手 21 点骨架点状图 + IMU</span></h1>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn soft sm" onclick="window.__go('2.3')">看三例语义预标明细 →</button>
-          <button class="btn sm" onclick="window.__go('2.4')">看交付产品形态与原字段 →</button>
+          <button class="btn soft sm" onclick="window.__go('2.3')">看三例语义预标 →</button>
+          <button class="btn sm" onclick="window.__go('2.4')">看交付产品形态（4 页拆解）→</button>
         </div>
       </div>
       <div class="sample-iframe-wrap">
@@ -605,7 +612,6 @@
   function bind2_2() {
     const iframe = $('sampleFrame');
     const mount = () => {
-      // Inject clean style tweak inside original SAMPLE_DOC so the 21-pt hand scatter plot is extra prominent & brand header isn't duplicated
       const tweak = `<style>
         header .brand, header .chapter { display:none !important; }
         header { padding-block: 6px !important; }
@@ -613,7 +619,12 @@
         .motion { background: #f6fbf9 !important; border: 1px solid #cce6de !important; border-radius: 10px !important; padding: 8px 10px !important; }
         .motion canvas, .motion svg { min-height: 78px !important; }
       </style>`;
-      iframe.srcdoc = O.sampleDoc.replace('</head>', tweak + '</head>');
+      // CRITICAL FIX: patch './samples/' -> '../samples/' so chunked pose/hand/body/intrinsic .js files load cleanly from /v2/!
+      const patchedDoc = O.sampleDoc
+        .replaceAll("'./samples/'", "'../samples/'")
+        .replaceAll('"./samples/"', '"../samples/"')
+        .replace('</head>', tweak + '</head>');
+      iframe.srcdoc = patchedDoc;
     };
     if (sampleCache.index && sampleCache.handA && sampleCache.handC) {
       mount();
@@ -628,10 +639,9 @@
     }
   }
 
-  // Page 2.3: Semantic / domain annotation of A, B, C
+  // Page 2.3: Semantic / domain annotation
   function render2_3() {
     const k = state.semCase;
-    const isB = k === 'B';
     let rowsHtml = '';
     let overviewZh = '';
     let overviewEn = '';
@@ -755,167 +765,139 @@
     });
   }
 
-  // Page 2.4: Deliverable product form & format requirements (segmented from REAL sample metadata)
+  // Page 2.4: Deliverable View ① — Cameras (with Chinese device names!) + Operator Stature
   function render2_4() {
     const k = state.fmtCase;
     const isB = k === 'B';
     const meta = O.sampleMeta[k];
 
-    let contentHtml = '';
+    let body = '';
     if (!isB) {
       const m = meta.metadata;
       const op = m.operator || {};
       const oi = op.operator_info || {};
       const devs = m.devices || [];
-      const topicNames = Array.isArray(meta.topics) ? meta.topics : Object.keys(meta.topics || {});
-      const camTopics = topicNames.filter((t) => t.startsWith('/sensor/'));
-      const poseTopics = topicNames.filter((t) => t.startsWith('/pose/'));
-      const annTopics = topicNames.filter((t) => t.startsWith('/annotation/'));
-      contentHtml = `
-        <div class="grid-2" style="margin-bottom:14px">
+      const paradigmKey = op.collection_method?.paradigm || '';
+      const paradigmZh = P.paradigmNameMap[paradigmKey] || paradigmKey;
+
+      body = `
+        <div class="grid-2" style="gap:18px">
           <div class="card">
-            <div class="eyebrow">交付维度 ① · 相机与同步配置（实测原始设备列表）</div>
-            <h2>${devs.length} 路传感器同钟采集（${meta.fps} FPS · 共 ${meta.total.toLocaleString()} 帧）</h2>
-            <table class="std compact">
-              <thead><tr><th>设备通道</th><th>模态</th><th>分辨率</th><th>帧率</th><th>固件</th></tr></thead>
-              <tbody>
-                ${devs
-                  .map(
-                    (d) => `<tr>
-                      <td class="mono"><b>${esc(d.device_type)}</b></td>
-                      <td><span class="badge ${d.modality === 'depth' ? 'blue' : 'green'}">${esc(d.modality)}</span></td>
-                      <td class="mono">${d.resolution.width} × ${d.resolution.height}</td>
-                      <td class="mono">${esc(d.fps)} Hz</td>
-                      <td class="mono muted">${esc(d.firmware_version)}</td>
-                    </tr>`
-                  )
-                  .join('')}
-              </tbody>
-            </table>
+            <div class="eyebrow">交付维度 ① · 相机设备与同步配置（实测 5 路传感器）</div>
+            <h2>${devs.length} 路相机同钟采集（${meta.fps} FPS · 共 ${meta.total.toLocaleString()} 帧）</h2>
+            <div class="table-wrap" style="margin-top:12px">
+              <table class="std">
+                <thead><tr><th>具体设备（中文名 / 通道）</th><th>采集模态</th><th>分辨率</th><th>帧率</th><th>固件</th></tr></thead>
+                <tbody>
+                  ${devs
+                    .map((d) => {
+                      const info = P.deviceNameMap[d.device_type] || { zh: d.device_type, role: '' };
+                      const modZh = P.modalityNameMap[d.modality] || d.modality;
+                      return `<tr>
+                        <td>
+                          <b>${esc(info.zh)}</b>
+                          <div class="mono muted" style="font-size:11.5px">${esc(d.device_type)}</div>
+                          ${info.role ? `<div class="muted" style="font-size:11.5px">${esc(info.role)}</div>` : ''}
+                        </td>
+                        <td><span class="badge ${d.modality === 'depth' ? 'blue' : 'green'}">${esc(modZh)}</span></td>
+                        <td class="mono">${d.resolution.width} × ${d.resolution.height}</td>
+                        <td class="mono">${esc(d.fps)} Hz</td>
+                        <td class="mono muted">${esc(d.firmware_version)}</td>
+                      </tr>`;
+                    })
+                    .join('')}
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <div class="card">
-            <div class="eyebrow">交付维度 ② · 操作员身材与采集范式（实测 operator_info）</div>
-            <h2>含真实人体尺寸与匿名 ID，支撑机器人运动学重定向</h2>
-            <div class="grid-3" style="margin-bottom:12px">
-              <div class="card tight mint" style="text-align:center">
-                <div class="muted" style="font-size:12px">身高 height</div>
-                <div style="font-size:24px;font-weight:800;color:var(--teal)">${oi.height ?? '—'} <small style="font-size:13px">${esc(oi.unit || 'm')}</small></div>
+            <div class="eyebrow">交付维度 ② · 操作员身材尺寸与采集范式（实测原件）</div>
+            <h2>实测人体尺寸 + 匿名 ID，支撑机器人运动学重定向</h2>
+            <div class="grid-3" style="margin:14px 0 16px">
+              <div class="card tight mint" style="text-align:center;padding:18px 12px">
+                <div class="muted" style="font-size:13px">操作员身高</div>
+                <div style="font-size:30px;font-weight:850;color:var(--teal);margin-top:4px">${oi.height ?? '—'} <small style="font-size:14px">${esc(oi.unit || 'm')}</small></div>
               </div>
-              <div class="card tight mint" style="text-align:center">
-                <div class="muted" style="font-size:12px">臂展 arm_span</div>
-                <div style="font-size:24px;font-weight:800;color:var(--teal)">${oi.arm_span ?? '—'} <small style="font-size:13px">${esc(oi.unit || 'm')}</small></div>
+              <div class="card tight mint" style="text-align:center;padding:18px 12px">
+                <div class="muted" style="font-size:13px">双臂臂展</div>
+                <div style="font-size:30px;font-weight:850;color:var(--teal);margin-top:4px">${oi.arm_span ?? '—'} <small style="font-size:14px">${esc(oi.unit || 'm')}</small></div>
               </div>
-              <div class="card tight mint" style="text-align:center">
-                <div class="muted" style="font-size:12px">腿长 leg_length</div>
-                <div style="font-size:24px;font-weight:800;color:var(--teal)">${oi.leg_length ?? '—'} <small style="font-size:13px">${esc(oi.unit || 'm')}</small></div>
+              <div class="card tight mint" style="text-align:center;padding:18px 12px">
+                <div class="muted" style="font-size:13px">下肢腿长</div>
+                <div style="font-size:30px;font-weight:850;color:var(--teal);margin-top:4px">${oi.leg_length ?? '—'} <small style="font-size:14px">${esc(oi.unit || 'm')}</small></div>
               </div>
             </div>
-            <table class="std compact">
-              <tbody>
-                <tr><td class="muted" style="width:28%">采集范式</td><td><span class="badge blue mono">${esc(op.collection_method?.paradigm || '—')}</span><div class="muted" style="font-size:12px;margin-top:3px">${esc(op.collection_method?.description || '')}</div></td></tr>
-                <tr><td class="muted">操作员匿名号</td><td class="mono">${esc(op.operator_id || '—')}</td></tr>
-                <tr><td class="muted">环境与工位号</td><td class="mono">${esc(m.task_info?.environment_id)} / ${esc(m.task_info?.scene_id)}</td></tr>
-                <tr><td class="muted">UTC 起止时间</td><td class="mono">${esc(m.global_time?.start_time_iso)} → ${esc(m.global_time?.end_time_iso)}</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="grid-3">
-          <div class="card">
-            <div class="eyebrow">交付维度 ③ · 三维空间与 21 点位姿</div>
-            <h2>${poseTopics.length} 路逐帧 3D 位姿 + 相机内外参</h2>
-            <ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px;color:var(--slate)">
-              <li><b>双手各 21 个三维关节点</b>（<code>/pose/left_hand</code>、<code>/pose/right_hand</code>，逐帧 7,411+ 条记录）</li>
-              <li><b>全身/上身/下身/头部/头戴相机 3D 位姿</b>（共 ${poseTopics.length} 个位姿通道）</li>
-              <li><b>相机内参与外参标定</b>（<code>head_left/right</code> 内外参 + <code>left/right_wrist</code> 内参，共 ${camTopics.length} 个传感器通道）</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <div class="eyebrow">交付维度 ④ · 领域语义与坏帧质检标注</div>
-            <h2>${annTopics.length} 路标注通道随包交付</h2>
-            <ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px;color:var(--slate)">
-              <li><b>逐段工步语义</b>（<code>/annotation/semantic_segments</code>，本例共 <b>${meta.semantic_count} 段</b>中英工步）</li>
-              <li><b>分部位坏帧标记</b>（<code>bad_frame/pose/hand</code>、<code>upper_body</code>、<code>lower_body</code>），直接输入有效时长扣段计算</li>
-              <li><b>任务唯一锚点</b>：<code>episode_uuid</code>（<span class="mono" style="font-size:11.5px">${esc(m.task_info?.episode_uuid)}</span>）</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <div class="eyebrow">交付维度 ⑤ · 最终封装与文件包形态</div>
-            <h2>单包 MCAP（${(meta.size / 1048576).toFixed(1)} MB · ${topicNames.length} 主题）</h2>
-            <p class="muted" style="font-size:13px;margin:0 0 8px">所有视频帧、标定参数、3D 骨架与语义标注统一封入 <b>MCAP + Protobuf</b>，附 SHA-256 校验值防篡改：</p>
-            <div class="mono" style="font-size:11px;background:var(--paper);padding:6px 8px;border-radius:6px;word-break:break-all;margin-bottom:10px">SHA256: ${esc(meta.sha)}</div>
-            <button class="btn teal sm" onclick="window.__openFullFields('${k}')">展开查看全部 ${topicNames.length} 个消息通道与原字段 ＋</button>
+            <div class="table-wrap">
+              <table class="std">
+                <tbody>
+                  <tr><td class="muted" style="width:28%">操作采集范式</td><td><span class="badge blue">${esc(paradigmZh)}</span> <span class="mono muted" style="font-size:11.5px">${esc(paradigmKey)}</span><div class="muted" style="font-size:12px;margin-top:3px">${esc(op.collection_method?.description || '')}</div></td></tr>
+                  <tr><td class="muted">操作员匿名号</td><td class="mono">${esc(op.operator_id || '—')}</td></tr>
+                  <tr><td class="muted">环境与工位编号</td><td class="mono">${esc(m.task_info?.environment_id)} / ${esc(m.task_info?.scene_id)}</td></tr>
+                  <tr><td class="muted">UTC 起止时间</td><td class="mono">${esc(m.global_time?.start_time_iso)} → ${esc(m.global_time?.end_time_iso)}</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       `;
     } else {
       const srcs = Object.entries(meta.sources || {});
-      contentHtml = `
-        <div class="grid-2" style="margin-bottom:14px">
+      body = `
+        <div class="grid-2" style="gap:18px">
           <div class="card">
-            <div class="eyebrow">交付维度 ① · 轻量多文件包形态（MP4 + JSON + YAML + IMU）</div>
-            <h2>赛源 B 外壳贴片：${meta.total} 帧 · ${meta.fps} FPS · 兼容非 MCAP 合同</h2>
-            <table class="std compact">
-              <thead><tr><th>交付文件</th><th>类型</th><th>大小</th><th>实测字段数</th></tr></thead>
-              <tbody>
-                ${srcs
-                  .map(
-                    ([, v]) => `<tr>
-                      <td><b>${esc(v.title)}</b><div class="mono muted" style="font-size:11.5px">${esc(v.name)}</div></td>
-                      <td><span class="badge green">${esc(v.kind)}</span></td>
-                      <td class="mono">${v.size ? (v.size / 1048576).toFixed(2) + ' MB' : '—'}</td>
-                      <td class="mono">${v.fieldCount} 字段</td>
-                    </tr>`
-                  )
-                  .join('')}
-              </tbody>
-            </table>
-          </div>
-
-          <div class="card">
-            <div class="eyebrow">交付维度 ② · 实测核验项与能力边界</div>
-            <h2>实拍核对结论（直接进入 doceo 兼容层设计）</h2>
-            <table class="std compact">
-              <thead><tr><th>核查项</th><th>实测记录</th></tr></thead>
-              <tbody>
-                ${(meta.checks || [])
-                  .slice(0, 8)
-                  .map((c) => `<tr><td><b>${esc(c[0])}</b></td><td class="muted">${esc(c[1])}</td></tr>`)
-                  .join('')}
-              </tbody>
-            </table>
-            <div style="margin-top:10px">
-              <button class="btn teal sm" onclick="window.__openFullFields('B')">查看 B 样本全部原文件字段清单 ＋</button>
+            <div class="eyebrow">赛源 B 外壳贴片 · 硬件与交付原文件清单</div>
+            <h2>头戴双目相机（30 FPS）+ 6 轴惯导（300 Hz）</h2>
+            <div class="table-wrap" style="margin-top:12px">
+              <table class="std">
+                <thead><tr><th>交付原文件</th><th>类型</th><th>文件大小</th><th>原字段数</th></tr></thead>
+                <tbody>
+                  ${srcs
+                    .map(
+                      ([, v]) => `<tr>
+                        <td><b>${esc(v.title)}</b><div class="mono muted" style="font-size:11.5px">${esc(v.name)}</div></td>
+                        <td><span class="badge green">${esc(v.kind)}</span></td>
+                        <td class="mono">${v.size ? (v.size / 1048576).toFixed(2) + ' MB' : '—'}</td>
+                        <td class="mono">${v.fieldCount} 字段</td>
+                      </tr>`
+                    )
+                    .join('')}
+                </tbody>
+              </table>
             </div>
           </div>
-        </div>
-        <div class="callout-bar">
-          <b>对平台架构的直接启发</b>
-          <span>高标准交付并非只有一种封装：光轮 A/C 用 <b>MCAP 23 主题（含身高/臂展/21点手姿/内外参）</b>，赛源 B 用 <b>MP4 + JSON + YAML + 300Hz IMU</b>。所以 doceo V1 回传层从第一天起原生兼容 3 类主流封装格式。</span>
+          <div class="card">
+            <div class="eyebrow">赛源 B 实测核验项</div>
+            <h2>硬件参数与待确认项</h2>
+            <div class="table-wrap" style="margin-top:12px">
+              <table class="std compact">
+                <tbody>
+                  ${(meta.checks || [])
+                    .slice(0, 8)
+                    .map((c) => `<tr><td style="width:32%"><b>${esc(c[0])}</b></td><td class="muted">${esc(c[1])}</td></tr>`)
+                    .join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       `;
     }
 
     return `
-      <div class="page-head" style="margin-bottom:12px">
+      <div class="page-head" style="margin-bottom:16px">
         <div>
-          <div class="eyebrow">第二层 · 做的好的是什么样 · 高标准交付产品形态与格式要求</div>
-          <h1>高标准交付到底交什么：<span>基于三例原始数据的 5 维拆解</span></h1>
-          <p class="sub">挑重点分段展示相机配置、操作员身材尺寸、三维 21 点位姿、语义与坏帧标注、以及 MCAP / MP4 最终封装形态（全部取自三例原始数据）。</p>
+          <div class="eyebrow">第二层 · 高标准交付形态拆解（1/4）· 硬件与人体参数</div>
+          <h1>相机设备（中文名）与<span>操作员身材尺寸</span></h1>
+          <p class="sub">下面用 4 个独立页面把高标准交付形态逐块摊开：本页看硬件机位与人体身材，后 3 页重点展开「三维 21 点位姿」「语义与坏帧标注」「MCAP 23 通道封装」。</p>
         </div>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-          <div class="pill-tabs teal-on" id="fmtTabs">
-            <button class="${k === 'A' ? 'on' : ''}" data-fmt="A">A 胶带封箱（MCAP 23 通道）</button>
-            <button class="${k === 'C' ? 'on' : ''}" data-fmt="C">C 螺丝刀（MCAP 23 通道）</button>
-            <button class="${k === 'B' ? 'on' : ''}" data-fmt="B">B 外壳贴片（MP4+JSON+IMU）</button>
-          </div>
+        <div class="pill-tabs teal-on" id="fmtTabs">
+          <button class="${k === 'A' ? 'on' : ''}" data-fmt="A">A 胶带封箱</button>
+          <button class="${k === 'C' ? 'on' : ''}" data-fmt="C">C 螺丝刀</button>
+          <button class="${k === 'B' ? 'on' : ''}" data-fmt="B">B 外壳贴片</button>
         </div>
       </div>
-      ${contentHtml}
+      ${body}
     `;
   }
 
@@ -928,14 +910,210 @@
     });
   }
 
-  // Page 3.1: Full workflow swimlane + 9 clickable stage cards
-  function render3_1() {
+  // Page 2.5: Deliverable View ② — 3D Space & 21-Point Hand/Body Poses + Camera Intrinsics/Extrinsics (DEDICATED FOCUS PAGE!)
+  function render2_5() {
+    const dd = P.deliverableDetails;
+    const rf = dd.realFrameSample;
+    return `
+      <div class="page-head" style="margin-bottom:16px">
+        <div>
+          <div class="eyebrow">第二层 · 高标准交付形态拆解（2/4）· 重点卡片具体展示</div>
+          <h1>三维空间与 <span>21 点手部/全身位姿 + 相机标定</span></h1>
+          <p class="sub">每一帧画面背后，同步交付 8 路 3D 位姿通道（双手各 21 关节点 + 全身骨架 + 相机 6DoF 位姿）与 6 路相机内外参标定矩阵。</p>
+        </div>
+        <button class="btn soft" onclick="window.__go('2.2')">回到 2.2 看实时 21 点点状图 →</button>
+      </div>
+
+      <div class="split-wide" style="gap:18px">
+        <div class="card">
+          <div class="eyebrow">8 路逐帧 3D 位姿通道（全部取自 A 封箱原件 · 共 7,411 帧）</div>
+          <h2>具体交付哪些三维位姿通道？</h2>
+          <div class="table-wrap" style="margin-top:10px">
+            <table class="std compact">
+              <thead><tr><th>中文通道名与原路径</th><th>输出结构</th><th>工程用途</th></tr></thead>
+              <tbody>
+                ${dd.poseChannels
+                  .map(
+                    (c, i) => `<tr ${i < 2 ? 'style="background:var(--mist-soft)"' : ''}>
+                      <td><b>${esc(c.zh)}</b><div class="mono muted" style="font-size:11.5px">${esc(c.topic)}</div></td>
+                      <td class="mono" style="font-size:12px">${esc(c.fields)}</td>
+                      <td class="muted" style="font-size:12.5px">${esc(c.note)}</td>
+                    </tr>`
+                  )
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card mint">
+            <div class="eyebrow">实测原始数据样板（${esc(rf.frameNo)}）</div>
+            <h2>双手 21 关节点三维坐标（单位：米 + 旋转四元数）</h2>
+            <div class="table-wrap" style="margin-top:8px">
+              <table class="std compact">
+                <tbody>
+                  <tr><td style="width:24%"><b>左手腕实测值</b></td><td class="mono" style="font-size:12.5px">${esc(rf.leftWrist)}</td></tr>
+                  <tr><td><b>右手腕实测值</b></td><td class="mono" style="font-size:12.5px">${esc(rf.rightWrist)}</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="eyebrow">6 路相机标定通道（头戴双目内外参 + 双腕内参）</div>
+            <h2>实测相机内参（K / R / P）与世界坐标系外参</h2>
+            <div class="table-wrap" style="margin-top:8px">
+              <table class="std compact">
+                <tbody>
+                  <tr><td style="width:24%"><b>相机内参实测</b></td><td style="font-size:13px">${esc(rf.intrinsic)}</td></tr>
+                  <tr><td><b>相机外参实测</b></td><td style="font-size:13px">${esc(rf.extrinsic)}</td></tr>
+                  <tr><td><b>统一坐标约定</b></td><td style="font-size:13px;color:var(--teal);font-weight:600">${esc(rf.coordRule)}</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Page 2.6: Deliverable View ③ — Domain Semantic & Bad-Frame QC Annotations (DEDICATED FOCUS PAGE!)
+  function render2_6() {
+    const dd = P.deliverableDetails;
+    return `
+      <div class="page-head" style="margin-bottom:16px">
+        <div>
+          <div class="eyebrow">第二层 · 高标准交付形态拆解（3/4）· 重点卡片具体展示</div>
+          <h1>领域语义标注与<span>分部位坏帧质检通道</span></h1>
+          <p class="sub">4 路标注通道随包交付：既告诉模型「每几秒在做什么工步」，又精确到帧标记手部、上身、下身的坏帧原因，直接输入下游有效时长扣段。</p>
+        </div>
+        <button class="btn soft" onclick="window.__go('3.6')">看坏帧如何输入有效时长核算 →</button>
+      </div>
+
+      <div class="card" style="margin-bottom:16px">
+        <div class="eyebrow">4 路标注通道实测对比（A 胶带封箱 7,411 帧 vs C 螺丝刀 9,080 帧）</div>
+        <div class="table-wrap" style="margin-top:10px">
+          <table class="std">
+            <thead>
+              <tr>
+                <th style="width:24%">标注通道（中文名 / 路径）</th>
+                <th style="width:22%">案例 A 封箱实测</th>
+                <th style="width:20%">案例 C 螺丝刀实测</th>
+                <th>业务与质检用途</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${dd.annotationChannels
+                .map(
+                  (c, i) => `<tr ${i === 0 ? 'style="background:var(--mist-soft)"' : ''}>
+                    <td><b>${esc(c.zh)}</b><div class="mono muted" style="font-size:11.5px">${esc(c.topic)}</div></td>
+                    <td><b>${esc(c.countA)}</b></td>
+                    <td>${esc(c.countC)}</td>
+                    <td class="muted">${esc(c.usage)}</td>
+                  </tr>`
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2" style="gap:16px">
+        <div class="card tight">
+          <div class="eyebrow">原件 JSON 示例 ① · 逐段工步语义（第 2 段贴带并切断）</div>
+          <pre class="code-block">${esc(dd.semanticJsonSample)}</pre>
+        </div>
+        <div class="card tight">
+          <div class="eyebrow">原件 JSON 示例 ② · 单帧手姿坏帧精准标记（帧 #3379）</div>
+          <pre class="code-block">${esc(dd.badFrameJsonSample)}</pre>
+          <p class="muted" style="font-size:12.5px;margin:8px 0 0">每帧独立记录 <code>is_bad</code> 与 <code>problem_type</code>（如 <code>left:occlusion</code>、<code>joint_jerk</code>、<code>foot_float</code>），下游无需人工一帧帧重找。</p>
+        </div>
+      </div>
+    `;
+  }
+
+  // Page 2.7: Deliverable View ④ — Final Packaging & Full 23 MCAP Topics (DEDICATED FOCUS PAGE!)
+  function render2_7() {
+    const dd = P.deliverableDetails;
+    const metaA = O.sampleMeta.A;
+    const metaB = O.sampleMeta.B;
+    return `
+      <div class="page-head" style="margin-bottom:14px">
+        <div>
+          <div class="eyebrow">第二层 · 高标准交付形态拆解（4/4）· 重点卡片具体展示</div>
+          <h1>最终文件包封装与 <span>MCAP 23 个消息通道全景</span></h1>
+          <p class="sub">单条 A 胶带封箱完整封装为 1 个 MCAP 文件（582.5 MiB · 155,648 条消息 · 608 个块 · 附 SHA-256 防篡改哈希），同时兼容赛源 B 的 MP4+JSON+IMU 轻量包。</p>
+        </div>
+        <button class="btn teal sm" onclick="window.__openFullFields('A')">查看完整原始元数据 JSON ＋</button>
+      </div>
+
+      <div class="grid-3" style="gap:14px;margin-bottom:14px">
+        ${dd.mcapGroups
+          .slice(0, 3)
+          .map(
+            (g) => `
+          <div class="card tight">
+            <div style="margin-bottom:8px"><span class="badge ${g.tone}" style="font-size:13px">${esc(g.group)}</span></div>
+            <div style="display:grid;gap:6px">
+              ${g.items
+                .map(
+                  ([path, zh]) => `<div style="border-bottom:1px solid #edf2f5;padding-bottom:5px">
+                    <b style="font-size:13px">${esc(zh)}</b>
+                    <div class="mono muted" style="font-size:11.5px">${esc(path)}</div>
+                  </div>`
+                )
+                .join('')}
+            </div>
+          </div>
+        `
+          )
+          .join('')}
+      </div>
+
+      <div class="grid-3" style="gap:14px">
+        ${dd.mcapGroups
+          .slice(3)
+          .map(
+            (g) => `
+          <div class="card tight">
+            <div style="margin-bottom:8px"><span class="badge ${g.tone}" style="font-size:13px">${esc(g.group)}</span></div>
+            <div style="display:grid;gap:6px">
+              ${g.items
+                .map(
+                  ([path, zh]) => `<div style="border-bottom:1px solid #edf2f5;padding-bottom:5px">
+                    <b style="font-size:13px">${esc(zh)}</b>
+                    <div class="mono muted" style="font-size:11.5px">${esc(path)}</div>
+                  </div>`
+                )
+                .join('')}
+            </div>
+          </div>
+        `
+          )
+          .join('')}
+
+        <div class="card tight mint">
+          <div style="margin-bottom:8px"><span class="badge green" style="font-size:13px">多格式兼容对照（A/C vs B）</span></div>
+          <div style="font-size:13px;display:grid;gap:7px">
+            <div><b>重规格单包（光轮 A / C）：</b>MCAP + Protobuf（23 主题 · ${(metaA.size / 1048576).toFixed(1)} MiB），含 SHA-256 校验：<div class="mono muted" style="font-size:10.5px;word-break:break-all;margin-top:2px">${esc(metaA.sha)}</div></div>
+            <div><b>轻量多文件包（赛源 B）：</b>双目 MP4 + 逐手 JSON + YAML + 300Hz IMU（共 ${metaB.total} 帧），无需强转 MCAP。</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // ==================== LAYER 3 (Overview + 9 DEDICATED SPACIOUS PAGES!) ====================
+
+  // 3.0 Full workflow swimlane + 9 1-to-1 stage cards
+  function render3_0() {
     return `
       <div class="page-head" style="margin-bottom:10px">
         <div>
           <div class="eyebrow">第三层 · 我们怎么做 · 平台全局架构</div>
-          <h1>doceo 全链路工作流程：<span>9 个阶段端到端闭环</span></h1>
-          <p class="sub">从客户非标需求进入，到订单卡、历史库复用、拆 Case、拍前预标、15 分钟试拍、有效时长验收、客户签收、资产复卖与 Ingenieur Skill 协同。点击大图可全屏放大，点下方任一阶段直达对应产品实景。</p>
+          <h1>doceo 全链路工作流程：<span>9 个核心环节一环一页逐个拆解</span></h1>
+          <p class="sub">点击大图可全屏放大细看；下方 9 个阶段每个对应后面 1 个独立宽敞界面（3.1 至 3.9），点击任意卡片直接跳转。</p>
         </div>
         <button class="btn soft" onclick="window.__zoomWorkflow()">全屏放大泳道图 ⛶</button>
       </div>
@@ -960,38 +1138,37 @@
     `;
   }
 
-  // Page 3.2: Order Card (PRD Ch 3 + real order cards from Demo)
-  function render3_2() {
+  // 3.1 Stage ①: Order Card
+  function render3_1() {
     const oc = P.orderCards[state.orderIdx];
     return `
-      <div class="page-head" style="margin-bottom:12px">
+      <div class="page-head" style="margin-bottom:14px">
         <div>
-          <div class="eyebrow">第三层 · 我们怎么做 · PRD 实景 ①（对应第 3 章）</div>
+          <div class="eyebrow">第三层 · 环节 ① / 9（对应 PRD 第 3 章）</div>
           <h1>客户原始需求 → <span>内部标准订单卡（初版标准与填法）</span></h1>
-          <p class="sub">把客户五花八门的 PDF / Word / 邮件统一成 6 维内部订单标准确认单（AI 先提草稿 + 人工核对冻结），关键项（如复卖权属）未填清系统硬拦截，绝不带着歧义发给供应商。</p>
+          <p class="sub">AI 先把客户非标 PDF / 邮件摘进 6 维标准表，运营人工核对定稿冻结；关键项（如复卖权属）未填清系统硬拦截，绝不带着歧义发单。</p>
         </div>
         <div class="pill-tabs teal-on" id="orderTabs">
           ${P.orderCards
-            .map(
-              (c, i) => `<button class="${state.orderIdx === i ? 'on' : ''}" data-oi="${i}">${esc(c.tabLabel)}</button>`
-            )
+            .map((c, i) => `<button class="${state.orderIdx === i ? 'on' : ''}" data-oi="${i}">${esc(c.tabLabel)}</button>`)
             .join('')}
         </div>
       </div>
 
-      <div class="split-wide">
+      <div class="split-wide" style="gap:16px">
         <div class="card">
-          <div class="eyebrow">PRD 第 3 章 §3.2 · 订单卡必含 6 大维度</div>
-          <h2>每张内部订单卡必须锁定哪 6 件事？</h2>
-          <table class="std compact">
-            <tbody>
-              ${P.orderCardRules
-                .map((r) => `<tr><td style="width:34%;font-weight:700;color:var(--teal)">${esc(r.dim)}</td><td class="muted">${esc(r.desc)}</td></tr>`)
-                .join('')}
-            </tbody>
-          </table>
+          <div class="eyebrow">PRD 第 3 章 §3.2 · 订单卡必锁定的 6 大维度</div>
+          <div class="table-wrap" style="margin-top:10px">
+            <table class="std compact">
+              <tbody>
+                ${P.orderCardRules
+                  .map((r) => `<tr><td style="width:34%;font-weight:700;color:var(--teal)">${esc(r.dim)}</td><td class="muted">${esc(r.desc)}</td></tr>`)
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
           <div class="alert-strip blue" style="margin-top:12px">
-            <span><b>原件存档（当前样单）：</b><code>${esc(oc.sourceDoc)}</code><br><span style="font-size:12px;opacity:.9">${esc(oc.sourceExcerpt)}</span></span>
+            <span><b>当前样单原件留底：</b><code>${esc(oc.sourceDoc)}</code><br><span style="font-size:12px;opacity:.9">${esc(oc.sourceExcerpt)}</span></span>
           </div>
         </div>
 
@@ -1021,7 +1198,7 @@
     `;
   }
 
-  function bind3_2() {
+  function bind3_1() {
     $('orderTabs').querySelectorAll('button').forEach((b) => {
       b.onclick = () => {
         state.orderIdx = Number(b.dataset.oi);
@@ -1030,16 +1207,87 @@
     });
   }
 
-  // Page 3.3: History match + Case Decomposition Checklist + Tag Skeleton + Do/Don't filming rules
+  // 3.2 Stage ②: History Library Matching Mechanism (DEDICATED SPACIOUS PAGE!)
+  function render3_2() {
+    const hm = P.historyMatchMechanism;
+    return `
+      <div class="page-head" style="margin-bottom:14px">
+        <div>
+          <div class="eyebrow">第三层 · 环节 ② / 9（对应 PRD 第 4 章 · 存量复用机制）</div>
+          <h1>历史库匹配机制：<span>双路召回 + 四道硬筛 → 算清净新增缺口</span></h1>
+          <p class="sub">订单卡定稿后、安排供应商新拍前，系统自动过一遍历史资产库；只有通过全部 4 道硬筛的已签收成品才能直接抵扣目标量。</p>
+        </div>
+        <span class="badge green" style="font-size:13.5px;padding:6px 14px">封箱单实算：目标 3 条 − 复用 1 条 ＝ 净新增 2 条</span>
+      </div>
+
+      <div class="flow-4" style="margin-bottom:16px">
+        ${hm.steps
+          .map(
+            (s) => `
+          <div class="flow-step">
+            <div class="f-no">${esc(s.no)}</div>
+            <h3>${esc(s.title)}</h3>
+            <p>${esc(s.desc)}</p>
+          </div>
+        `
+          )
+          .join('')}
+      </div>
+
+      <div class="card tight" style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+          <h2 style="margin:0">真实候选库逐条过筛演示（以封箱订单 ORD-GL-2026-01 · 四路 36fps 为例）</h2>
+          <span class="muted" style="font-size:12.5px">规则引擎逐条判定，绝不误卖独占单、未上架单、同客户已交单或低配硬件单</span>
+        </div>
+        <div class="table-wrap">
+          <table class="std compact">
+            <thead>
+              <tr>
+                <th>候选资产</th>
+                <th>筛子 ① 签收上架</th>
+                <th>筛子 ② 复卖权属</th>
+                <th>筛子 ③ 同客户防重</th>
+                <th>筛子 ④ 硬件兼容</th>
+                <th>最终匹配结果</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${hm.candidates
+                .map(
+                  (c) => `<tr>
+                    <td><b class="mono" style="color:var(--teal)">${esc(c.id)}</b> · <b>${esc(c.title)}</b><div class="muted" style="font-size:11.5px">${esc(c.sku)}</div></td>
+                    <td>${esc(c.gate1)}</td>
+                    <td>${esc(c.gate2)}</td>
+                    <td>${esc(c.gate3)}</td>
+                    <td>${esc(c.gate4)}</td>
+                    <td><span class="badge ${c.tone}">${esc(c.result)}</span></td>
+                  </tr>`
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        ${hm.fourOutcomes
+          .map(
+            ([a, b]) => `<div class="card tight mint"><b style="color:var(--teal);font-size:13.5px">${esc(a)}</b><div class="muted" style="font-size:12.5px;margin-top:4px">${esc(b)}</div></div>`
+          )
+          .join('')}
+      </div>
+    `;
+  }
+
+  // 3.3 Stage ③: Case Decomposition Checklist + Tags + Do/Don't Filming Rules (DEDICATED SPACIOUS PAGE!)
   function render3_3() {
     const sp = P.caseSplits[state.splitKey];
-    const hm = P.historyMatchSummary;
     return `
-      <div class="page-head" style="margin-bottom:10px">
+      <div class="page-head" style="margin-bottom:14px">
         <div>
-          <div class="eyebrow">第三层 · 我们怎么做 · PRD 实景 ②（对应第 4–5 章）</div>
-          <h1>先查历史库算净缺口 → <span>拆 Case 清单、打标签与拍摄细则</span></h1>
-          <p class="sub">先扣减已签收可复用存量，只对净新增缺口拆 Case；支持「平台自上而下拆解」与「供应商/工厂反提高难现场任务 + 场所备案」双向入口。</p>
+          <div class="eyebrow">第三层 · 环节 ③ / 9（对应 PRD 第 5 章 · 壁垒 ①）</div>
+          <h1>拆 Case 清单、<span>6 项标签体系与拍摄细则</span></h1>
+          <p class="sub">只对净新增缺口拆 Case；支持「平台自上而下拆解（母任务 → 变体）」与「供应商/工厂反提高难现场任务 + 真实场所备案」双向入口。</p>
         </div>
         <div class="pill-tabs teal-on" id="splitTabs">
           ${Object.entries(P.caseSplits)
@@ -1048,47 +1296,32 @@
         </div>
       </div>
 
-      <div class="grid-2" style="margin-bottom:12px">
-        <div class="card tight mint">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
-            <h3 style="margin:0;color:var(--teal)">工序 ②｜历史库预检（4 种结果先算净缺口）</h3>
-            <span class="badge green">目标 3 − 复用 1 ＝ 净采 2</span>
-          </div>
-          <div style="font-size:12.5px;color:var(--ink);display:grid;gap:4px">
-            ${hm.fourOutcomes.map(([a, b]) => `<div><b>${esc(a)}：</b><span class="muted">${esc(b)}</span></div>`).join('')}
-          </div>
-        </div>
-
-        <div class="card tight">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
-            <h3 style="margin:0">工序 ③｜6 项标准分类标签骨架（对齐光轮标签表）</h3>
-            <span class="badge blue">L1/L2/L3 + 技能 + T1–T5</span>
-          </div>
-          <div style="font-size:12.5px;display:grid;gap:4px">
-            ${P.tagSkeleton.map(([k, v]) => `<div><b style="color:var(--teal)">${esc(k)}：</b><span class="muted">${esc(v)}</span></div>`).join('')}
-          </div>
-        </div>
-      </div>
-
-      <div class="card tight">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-          <div>
-            <b style="font-size:15px">${esc(sp.label)}</b>
-            <span class="muted" style="font-size:13px;margin-left:10px">${esc(sp.modeNote)}</span>
-          </div>
+      <div class="card tight mint" style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+          <b style="color:var(--teal);font-size:14px">6 项标准分类标签骨架（对齐光轮标签表，防后期库大搜不到）</b>
           <div style="display:flex;gap:5px;flex-wrap:wrap">
             ${sp.tags.map((t) => `<span class="badge green">${esc(t)}</span>`).join('')}
           </div>
         </div>
+        <div class="grid-3" style="gap:8px;font-size:12.5px">
+          ${P.tagSkeleton.map(([k, v]) => `<div><b>${esc(k)}：</b><span class="muted">${esc(v)}</span></div>`).join('')}
+        </div>
+      </div>
+
+      <div class="card tight">
+        <div style="margin-bottom:10px">
+          <b style="font-size:15px">${esc(sp.label)}</b>
+          <span class="muted" style="font-size:13px;margin-left:10px">${esc(sp.modeNote)}</span>
+        </div>
 
         <div class="table-wrap">
-          <table class="std compact">
+          <table class="std">
             <thead>
               <tr>
-                <th style="width:12%">Case 编号</th>
-                <th style="width:24%">工序步骤与起止状态</th>
-                <th style="width:32%;color:var(--teal)">要做到什么 · 必拍关键画面（拍摄细则 ✓）</th>
-                <th style="width:32%;color:var(--red)">绝对不要做什么 · 避坑红线（禁止项 ✗）</th>
+                <th style="width:13%">Case 编号</th>
+                <th style="width:25%">工序步骤与起止状态</th>
+                <th style="width:31%;color:var(--teal)">要做到什么 · 必拍关键画面（✓）</th>
+                <th style="width:31%;color:var(--red)">绝对不要做什么 · 避坑红线（✗）</th>
               </tr>
             </thead>
             <tbody>
@@ -1097,13 +1330,13 @@
                   (c) => `<tr>
                     <td>
                       <b class="mono" style="color:var(--teal)">${esc(c.id)}</b>
-                      <div class="muted" style="font-size:11.5px">${esc(c.stepRange)}</div>
-                      ${c.pilot ? '<span class="badge blue" style="margin-top:4px">试拍必测</span>' : ''}
-                      ${c.suspectWait ? '<span class="badge amber" style="margin-top:4px">尾段等待存疑</span>' : ''}
+                      <div class="muted" style="font-size:12px">${esc(c.stepRange)}</div>
+                      ${c.pilot ? '<span class="badge blue" style="margin-top:5px">试拍必测</span>' : ''}
+                      ${c.suspectWait ? '<span class="badge amber" style="margin-top:5px">尾段等待存疑</span>' : ''}
                     </td>
                     <td>
                       <b>${esc(c.title)}</b>
-                      <div class="muted" style="font-size:12px;margin-top:3px"><b>初始：</b>${esc(c.initialState)}</div>
+                      <div class="muted" style="font-size:12px;margin-top:4px"><b>初始：</b>${esc(c.initialState)}</div>
                       <div class="muted" style="font-size:12px"><b>结束：</b>${esc(c.endState)}</div>
                       <div class="muted" style="font-size:11.5px"><b>物料：</b>${esc(c.materials)}</div>
                     </td>
@@ -1128,15 +1361,15 @@
     });
   }
 
-  // Page 3.4: Pre-capture semantic prelabeling + 15-min pilot verification gate
+  // 3.4 Stage ④: Pre-capture Semantic Prelabeling (DEDICATED SPACIOUS PAGE!)
   function render3_4() {
     const lv = state.preLevel;
     return `
-      <div class="page-head" style="margin-bottom:10px">
+      <div class="page-head" style="margin-bottom:14px">
         <div>
-          <div class="eyebrow">第三层 · 我们怎么做 · PRD 实景 ③（对应第 6–7 章）</div>
-          <h1>拍前预标打标签 + <span>15 分钟试拍验样门禁</span></h1>
-          <p class="sub">开拍前先用大模型把每个 Case 的动作剧本和标签预标好，同一工步编号同时发给拍摄端与标注端；供应商先交 15 分钟验证视频过审，才签发正式大单。</p>
+          <div class="eyebrow">第三层 · 环节 ④ / 9（对应 PRD 第 6 章 · 壁垒 ②）</div>
+          <h1>拍前语义预标：<span>同一工步编号双发拍摄端与标注端</span></h1>
+          <p class="sub">开拍前先用大模型提前写透动作剧本与标签（人工审改定稿），一键脱敏合成标准任务包，大幅压低拍后标注成本并提前堵住方向错误。</p>
         </div>
         <div class="pill-tabs teal-on" id="preLevelTabs">
           <button class="${lv === 'L1' ? 'on' : ''}" data-lv="L1">层级 1 · 工步级预标（封箱 A）</button>
@@ -1144,70 +1377,48 @@
         </div>
       </div>
 
-      <div class="grid-3" style="margin-bottom:12px">
+      <div class="grid-3" style="margin-bottom:16px">
         ${P.prelabelDualSheets
           .map(
             (s) => `
-          <div class="card tight ${s.warn ? '' : 'mint'}" ${s.warn ? 'style="background:#fffaf0;border-color:#f2d18c"' : ''}>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-              <b style="font-size:14.5px;color:${s.warn ? 'var(--amber)' : 'var(--teal)'}">${esc(s.code)} · ${esc(s.name)}</b>
+          <div class="card ${s.warn ? '' : 'mint'}" ${s.warn ? 'style="background:#fffaf0;border-color:#f2d18c"' : ''}>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <b style="font-size:15px;color:${s.warn ? 'var(--amber)' : 'var(--teal)'}">${esc(s.code)} · ${esc(s.name)}</b>
               <span class="badge ${s.warn ? 'amber' : 'green'}">${s.warn ? '拍前拦截' : '同源双单'}</span>
             </div>
-            <div style="font-size:12.5px;margin-bottom:5px"><b>发给拍摄端：</b><span class="muted">${esc(s.shootCard)}</span></div>
-            <div style="font-size:12.5px;margin-bottom:6px"><b>发给标注端：</b><span class="muted">${esc(s.labelCard)}</span></div>
-            <div style="font-size:12px;padding-top:6px;border-top:1px dashed var(--line);color:var(--ink)"><b>要点：</b>${esc(s.insight)}</div>
+            <div style="font-size:13px;margin-bottom:7px"><b>发给拍摄端：</b><span class="muted">${esc(s.shootCard)}</span></div>
+            <div style="font-size:13px;margin-bottom:8px"><b>发给标注端：</b><span class="muted">${esc(s.labelCard)}</span></div>
+            <div style="font-size:12.5px;padding-top:8px;border-top:1px dashed var(--line);color:var(--ink)"><b>要点：</b>${esc(s.insight)}</div>
           </div>
         `
           )
           .join('')}
       </div>
 
-      <div class="grid-2">
-        <div class="card tight">
-          <div class="eyebrow">拍前预标结果示例（与 PRD 第 6 章 §6.3 完全一致）</div>
-          ${
-            lv === 'L1'
-              ? `<h3 style="margin-bottom:8px">常规默认｜工步级预标（胶带封箱前 4 段 · 拍后回填实拍帧）</h3>
-                 <table class="std compact">
-                   <thead><tr><th>工步编号</th><th>参考区间</th><th>预标工步与对象（中英）</th><th>对应帧号</th></tr></thead>
-                   <tbody>
-                     <tr><td class="mono"><b>A01</b></td><td class="mono">0 – 4.9s</td><td>拿起胶带切割器并拉出胶带<br><span class="muted" style="font-size:11.5px">Pick up the tape dispenser and pull out the tape</span></td><td class="mono">0–176</td></tr>
-                     <tr style="background:var(--mist-soft)"><td class="mono"><b>A02</b></td><td class="mono">4.9 – 18s</td><td>沿纸箱接缝贴胶带并切断<br><span class="muted" style="font-size:11.5px">Apply the tape to the seam of the cardboard box and cut it</span></td><td class="mono">177–648</td></tr>
-                     <tr><td class="mono"><b>A03</b></td><td class="mono">18 – 36s</td><td>抚平胶带并贴到纸箱侧面<br><span class="muted" style="font-size:11.5px">Smooth the tape and apply it to the side of the cardboard box</span></td><td class="mono">649–1296</td></tr>
-                     <tr><td class="mono"><b>A04</b></td><td class="mono">36 – 52s</td><td>把封好的纸箱移到一旁<br><span class="muted" style="font-size:11.5px">Move the sealed cardboard box aside</span></td><td class="mono">1297–1872</td></tr>
-                   </tbody>
-                 </table>`
-              : `<h3 style="margin-bottom:8px">精细专单｜逐手并行预标（贴片 B04 · 重叠 3.5s 只计 1 次时长）</h3>
-                 <table class="std compact">
-                   <thead><tr><th>动作 ID</th><th>区间</th><th>手别</th><th>左手动作 / 右手动作</th></tr></thead>
-                   <tbody>
-                     <tr style="background:var(--mist-soft)"><td class="mono"><b>input.a8</b></td><td class="mono">9–12.5s</td><td><span class="badge green">left</span></td><td><b>左手：</b>在贴片下方托住外壳（Supports the housing beneath the cutout）</td></tr>
-                     <tr style="background:var(--mist-soft)"><td class="mono"><b>input.a9</b></td><td class="mono">9–12.5s</td><td><span class="badge blue">right</span></td><td><b>右手：</b>定位贴片并压在外壳上（与 a8 并行重叠 3.5s，只计 1 次时长）</td></tr>
-                     <tr><td class="mono"><b>input.a10</b></td><td class="mono">12.5–13.5s</td><td><span class="badge gray">both</span></td><td><b>双手：</b>左转动外壳 / 右转动时引导另一侧边缘</td></tr>
-                   </tbody>
-                 </table>`
-          }
-        </div>
-
-        <div class="card tight">
-          <div class="eyebrow">工序 ⑤ · 公共任务池与 15 分钟验证门禁（PRD 第 7 章）</div>
-          <h3 style="margin-bottom:8px">人 / 场 / 设备 / 任务任一变化必交 15 分钟试拍，通过再放正式单</h3>
-          <div style="display:grid;gap:8px">
-            ${P.pilotWorkOrders
-              .map(
-                (w) => `
-              <div style="border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px">
-                  <b style="font-size:13px"><span class="mono muted">${esc(w.id)}</span> · ${esc(w.supplier)}</b>
-                  <span class="badge ${w.tone}">${esc(w.status)}</span>
-                </div>
-                <div class="muted" style="font-size:12.5px">${esc(w.detail)}</div>
-              </div>
-            `
-              )
-              .join('')}
-          </div>
-        </div>
+      <div class="card">
+        <div class="eyebrow">拍前预标结果示例（与 PRD 第 6 章 §6.3 完全一致 · 拍后回填新片真实帧号）</div>
+        ${
+          lv === 'L1'
+            ? `<h2 style="margin-bottom:10px">常规默认｜层级 1 工步级预标（胶带封箱前 4 段示范）</h2>
+               <div class="table-wrap"><table class="std">
+                 <thead><tr><th style="width:12%">工步编号</th><th style="width:14%">样片参考区间</th><th>预标工步与操作对象（中英对照）</th><th style="width:14%">对应参考帧号</th></tr></thead>
+                 <tbody>
+                   <tr><td class="mono"><b>A01</b></td><td class="mono">0 – 4.9s</td><td><b>拿起胶带切割器并拉出胶带</b><br><span class="muted" style="font-size:12px">Pick up the tape dispenser and pull out the tape</span></td><td class="mono">0 – 176</td></tr>
+                   <tr style="background:var(--mist-soft)"><td class="mono"><b>A02</b></td><td class="mono">4.9 – 18s</td><td><b>沿纸箱接缝贴胶带并切断</b><br><span class="muted" style="font-size:12px">Apply the tape to the seam of the cardboard box and cut it</span></td><td class="mono">177 – 648</td></tr>
+                   <tr><td class="mono"><b>A03</b></td><td class="mono">18 – 36s</td><td><b>抚平胶带并贴到纸箱侧面</b><br><span class="muted" style="font-size:12px">Smooth the tape and apply it to the side of the cardboard box</span></td><td class="mono">649 – 1296</td></tr>
+                   <tr><td class="mono"><b>A04</b></td><td class="mono">36 – 52s</td><td><b>把封好的纸箱移到一旁</b><br><span class="muted" style="font-size:12px">Move the sealed cardboard box aside</span></td><td class="mono">1297 – 1872</td></tr>
+                 </tbody>
+               </table></div>`
+            : `<h2 style="margin-bottom:10px">精细专单｜层级 2 逐手并行预标（贴片 B04 · 重叠 3.5s 只计 1 次时长）</h2>
+               <div class="table-wrap"><table class="std">
+                 <thead><tr><th style="width:13%">动作 ID</th><th style="width:13%">区间</th><th style="width:10%">手别</th><th>左手动作与对象</th><th>右手动作与对象</th></tr></thead>
+                 <tbody>
+                   <tr style="background:var(--mist-soft)"><td class="mono"><b>input.a8</b></td><td class="mono">9 – 12.5s</td><td><span class="badge green">左手</span></td><td><b>在贴片下方托住外壳</b><br><span class="muted" style="font-size:12px">Supports the housing beneath the cutout</span></td><td class="muted">—（与 a9 并行）</td></tr>
+                   <tr style="background:var(--mist-soft)"><td class="mono"><b>input.a9</b></td><td class="mono">9 – 12.5s</td><td><span class="badge blue">右手</span></td><td class="muted">—（与 a8 并行重叠 3.5s，只计 1 次时长）</td><td><b>定位贴片并压在外壳上</b><br><span class="muted" style="font-size:12px">Positions and presses the cutout against the housing</span></td></tr>
+                   <tr><td class="mono"><b>input.a10</b></td><td class="mono">12.5 – 13.5s</td><td><span class="badge gray">双手</span></td><td><b>转动外壳</b><br><span class="muted" style="font-size:12px">Turns the housing body</span></td><td><b>转动时引导另一侧边缘</b><br><span class="muted" style="font-size:12px">Guides the opposite edge during the turn</span></td></tr>
+                 </tbody>
+               </table></div>`
+        }
       </div>
     `;
   }
@@ -1221,17 +1432,65 @@
     });
   }
 
-  // Page 3.5: Acceptance (Veto Redlines + Multi-Track Effective Duration Timeline synced with real video!)
+  // 3.5 Stage ⑤: 15-Minute Pilot Verification & Two-Stage Dispatch (DEDICATED SPACIOUS PAGE!)
   function render3_5() {
+    return `
+      <div class="page-head" style="margin-bottom:16px">
+        <div>
+          <div class="eyebrow">第三层 · 环节 ⑤ / 9（对应 PRD 第 7 章 · 公共池与两阶段发包）</div>
+          <h1>15 分钟试拍验样门禁：<span>先验合格再放正式大单</span></h1>
+          <p class="sub">外部公共任务池自主认领 + 内部采集组定向指派统一纳管；把理解偏差、俯角错误和遮挡风险全部挡在批量开拍之前。</p>
+        </div>
+      </div>
+
+      <div class="flow-4" style="margin-bottom:18px">
+        ${P.pilotFlowRules
+          .map(
+            (r) => `
+          <div class="flow-step">
+            <div class="f-no">${esc(r.step)}</div>
+            <h3>${esc(r.title)}</h3>
+            <p>${esc(r.desc)}</p>
+          </div>
+        `
+          )
+          .join('')}
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">真实工单状态演示（源自上午 Demo 工单台账 · 覆盖通过 / 退回整改 / 内部特批三种情形）</div>
+        <div class="grid-3" style="margin-top:12px;gap:14px">
+          ${P.pilotWorkOrders
+            .map(
+              (w) => `
+            <div style="border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--paper);display:flex;flex-direction:column;justify-content:space-between;gap:10px">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+                  <span class="mono muted" style="font-size:12px">${esc(w.id)}</span>
+                  <span class="badge ${w.tone}">${esc(w.status)}</span>
+                </div>
+                <h3 style="margin:0 0 6px;font-size:15px">${esc(w.supplier)}</h3>
+                <div style="font-size:12.5px;color:var(--teal);font-weight:650;margin-bottom:8px">${esc(w.meta)}</div>
+                <p class="muted" style="margin:0;font-size:13.5px;line-height:1.6">${esc(w.detail)}</p>
+              </div>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  // 3.6 Stage ⑥: Production Acceptance (Veto Redlines + Multi-Track Effective Duration Timeline synced with real video!)
+  function render3_6() {
     const rec = P.acceptanceCases[state.accIdx];
     const rpt = calcEffectiveDuration(rec);
     const totalSec = Math.max(rec.rawDurationSec, 1);
 
     const timelineHtml = rpt.isPlatformError
       ? `<div class="alert-strip purple" style="margin-top:12px">
-          <div>
-            <b>平台加工异常已隔离（不进入供方有效时长扣减）：</b>${esc(rec.pipelineErrorMsg)}
-          </div>
+          <div><b>平台加工异常已隔离（不进入供方有效时长扣减）：</b>${esc(rec.pipelineErrorMsg)}</div>
          </div>`
       : `
         <div class="timeline-card">
@@ -1319,11 +1578,11 @@
     return `
       <div class="page-head" style="margin-bottom:10px">
         <div>
-          <div class="eyebrow">第三层 · 我们怎么做 · PRD 实景 ④（对应第 8 章 · 一票否决 + 有效时长计算）</div>
-          <h1>生产验收标准：<span>一票否决红线 &amp; 多轨有效时长核算</span></h1>
-          <p class="sub">先用红线拦住不能接受的废片，再用「共同交集 − 重叠缺陷并集」精准算清供方结账有效时长；支持按合同选模式 A（允许分段扣减）或模式 B（整条连续不裁切）。</p>
+          <div class="eyebrow">第三层 · 环节 ⑥ / 9（对应 PRD 第 8 章 · 一票否决 + 多轨有效时长）</div>
+          <h1>生产验收标准：<span>一票否决红线 &amp; 四轨有效时长核算</span></h1>
+          <p class="sub">先用两类红线拦住废片，再用「共同交集 − 重叠缺陷并集」算清供方结账有效时长（支持模式 A 分段扣减 / 模式 B 整条连续不裁切）。</p>
         </div>
-        <button class="btn soft sm" onclick="window.__openQ5Modal()">查看光轮 45 项质量核对表 ＋</button>
+        <button class="btn soft sm" onclick="window.__openQ5Modal()">光轮 45 项质量核对表 ＋</button>
       </div>
 
       <div class="grid-2" style="margin-bottom:12px">
@@ -1331,9 +1590,9 @@
           .map(
             (g, i) => `
           <div class="card tight" style="border-left:4px solid ${i === 0 ? '#d97706' : '#dc2626'}">
-            <h3 style="color:${i === 0 ? 'var(--amber)' : 'var(--red)'};margin-bottom:6px">${esc(g.group)}</h3>
+            <b style="color:${i === 0 ? 'var(--amber)' : 'var(--red)'};font-size:13.5px;display:block;margin-bottom:6px">${esc(g.group)}</b>
             <div style="display:flex;flex-wrap:wrap;gap:6px">
-              ${g.items.map((it) => `<span class="badge ${i === 0 ? 'amber' : 'red'}" style="white-space:normal;border-radius:7px;padding:3px 8px">✗ ${esc(it)}</span>`).join('')}
+              ${g.items.map((it) => `<span class="badge ${i === 0 ? 'amber' : 'red'}" style="border-radius:7px;padding:3px 8px">✗ ${esc(it)}</span>`).join('')}
             </div>
           </div>
         `
@@ -1416,7 +1675,7 @@
     `;
   }
 
-  function bind3_5() {
+  function bind3_6() {
     const rec = P.acceptanceCases[state.accIdx];
     const totalSec = Math.max(rec.rawDurationSec, 1);
     $('accTabs').querySelectorAll('button').forEach((b) => {
@@ -1473,130 +1732,198 @@
     }
   }
 
-  // Page 3.6: Reuse Asset Library + Ingenieur Skill Library + Project Management & ROI
-  function render3_6() {
-    const tab = state.hubTab;
-    const ing = P.ingenieurSkillData;
-    const mon = P.monitoringData;
+  // 3.7 Stage ⑦: Final Review, Outbound Sanity Check & Per-Item Client Sign-off (DEDICATED SPACIOUS PAGE!)
+  function render3_7() {
+    const dr = P.deliveryReviewData;
+    return `
+      <div class="page-head" style="margin-bottom:16px">
+        <div>
+          <div class="eyebrow">第三层 · 环节 ⑦ / 9（对应 PRD 第 9 章 · 客户卡口）</div>
+          <h1>最终复审与客户签收：<span>签收通过才算能复卖的真资产</span></h1>
+          <p class="sub">严守边界：供应商交货合格 ≠ 整批可交付 ≠ 客户签收通过 ≠ 可以对外复卖。出厂过 4 项放行卡，回执逐条登记 5 种状态。</p>
+        </div>
+      </div>
 
-    let bodyHtml = '';
-    if (tab === 'reuse') {
-      bodyHtml = `
-        <div class="alert-strip green" style="margin-bottom:12px">
-          <span><b>资产复用两条铁律（PRD 第 4/9 章）：</b>① 只有<b>客户最终签收通过 + 权属允许复卖</b>的成品才准入 A 级复卖库（拍前预标模板归任务模板库、供方刚交货归待交付暂存池，严禁混卖）；② 独占单、内部 S1 单、同客户已交同源录制系统硬拦截。</span>
+      <div class="flow-4" style="margin-bottom:16px">
+        ${dr.sanityChecks
+          .map(
+            (s) => `
+          <div class="flow-step">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="f-no">${esc(s.item)}</span>
+              <span class="badge green">${esc(s.status)}</span>
+            </div>
+            <p style="margin-top:4px">${esc(s.desc)}</p>
+          </div>
+        `
+          )
+          .join('')}
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+          <h2 style="margin:0">批次逐条签收与异常处置明细（BATCH-20261215-01 真实示范）</h2>
+          <span class="badge blue">5 态回执：接收 / 部分接收 / 补交 / 退回 / 待回复</span>
         </div>
         <div class="table-wrap">
-          <table class="std compact">
-            <thead><tr><th>资产号</th><th>样本标题与规格</th><th>所在资产池</th><th>时长与工步</th><th>权属与复用状态</th><th>防线校验说明</th></tr></thead>
+          <table class="std">
+            <thead>
+              <tr>
+                <th style="width:12%">交付项号</th>
+                <th style="width:27%">交付样本与来源</th>
+                <th style="width:16%">客户回执状态</th>
+                <th>平台自动流转与财务保护规则</th>
+              </tr>
+            </thead>
             <tbody>
-              ${P.reuseAssets
+              ${dr.batchItems
                 .map(
-                  (a) => `<tr>
-                    <td class="mono"><b>${esc(a.id)}</b></td>
-                    <td><b>${esc(a.title)}</b><div class="mono muted" style="font-size:11.5px">${esc(a.sku)}</div></td>
-                    <td><span class="badge gray">${esc(a.pool)}</span></td>
-                    <td class="mono">${esc(a.duration)}</td>
-                    <td><span class="badge ${a.tone}">${esc(a.status)}</span></td>
-                    <td class="muted" style="font-size:12.5px">${esc(a.rule)}</td>
+                  (it) => `<tr>
+                    <td class="mono"><b>${esc(it.id)}</b></td>
+                    <td><b>${esc(it.title)}</b><div class="muted" style="font-size:12px">${esc(it.origin)}</div></td>
+                    <td><span class="badge ${it.tone}">${esc(it.receipt)}</span></td>
+                    <td class="muted">${esc(it.nextAction)}</td>
                   </tr>`
                 )
                 .join('')}
             </tbody>
           </table>
         </div>
-      `;
-    } else if (tab === 'skill') {
-      bodyHtml = `
-        <div class="grid-3" style="margin-bottom:12px">
-          ${ing.mounts
-            .map(
-              (m) => `
-            <div class="card tight mint">
-              <div class="eyebrow">${esc(m.id)}</div>
-              <h3>${esc(m.title)}</h3>
-              <p class="muted" style="margin:0;font-size:13px">${esc(m.desc)}</p>
-            </div>
-          `
-            )
-            .join('')}
+      </div>
+    `;
+  }
+
+  // 3.8 Stage ⑧: Case Reuse Library + Ingenieur Skill Library (DEDICATED SPACIOUS PAGE!)
+  function render3_8() {
+    const ing = P.ingenieurSkillData;
+    return `
+      <div class="page-head" style="margin-bottom:14px">
+        <div>
+          <div class="eyebrow">第三层 · 环节 ⑧ / 9（对应 PRD 第 4 / 13 章 · 双库沉淀）</div>
+          <h1>历史复卖资产库 &amp; <span>Ingenieur Skill 原始技能库</span></h1>
+          <p class="sub">左边沉淀「签收通过 + 允许复卖」的商业复卖资产降本增利；右边用 3 个轻量挂载点把工业操作与卡滞纠偏沉淀进 <b>Ingenieur</b> Skill 库训练原始技能。</p>
         </div>
+      </div>
 
-        <div class="grid-2">
-          <div class="card tight">
-            <div class="eyebrow">Ingenieur 原始技能（Skill）训练样本库（真实入库示范）</div>
-            <h3 style="margin-bottom:8px">沉淀「正常执行 + 真实卡滞自然纠偏」，直喂 Ingenieur / S1 原始技能训练</h3>
-            <div style="display:grid;gap:9px">
-              ${ing.skills
-                .map(
-                  (s) => `
-                <div style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px">
-                    <b style="font-size:13.5px">${esc(s.title)}</b>
-                    <span class="badge blue mono">Ingenieur · ${esc(s.ingCode)}</span>
-                  </div>
-                  <div class="mono muted" style="font-size:11.5px;margin-bottom:4px">${esc(s.id)} · ${esc(s.modality)}</div>
-                  <div class="muted" style="font-size:12.5px">${esc(s.detail)}</div>
-                </div>
-              `
-                )
-                .join('')}
-            </div>
+      <div class="grid-2" style="gap:16px">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <h2 style="margin:0">对外商业复卖库（签收准入 + 权属防线）</h2>
+            <span class="badge green">严禁混入独占与内部单</span>
           </div>
-
-          <div class="card tight">
-            <div class="eyebrow">PRD 第 13 章 · V1 → V2 → V3 演进路线</div>
-            <h3 style="margin-bottom:8px">按业务里程碑协同演进，不拖垮 V1 进度、不画虚饼</h3>
+          <div class="table-wrap">
             <table class="std compact">
+              <thead><tr><th>资产</th><th>池级与状态</th><th>权属与防重规则</th></tr></thead>
               <tbody>
-                ${ing.roadmap
-                  .map(([stage, desc]) => `<tr><td style="width:28%;font-weight:750;color:var(--teal)">${esc(stage)}</td><td class="muted">${esc(desc)}</td></tr>`)
+                ${P.reuseAssets
+                  .map(
+                    (a) => `<tr>
+                      <td><b class="mono" style="color:var(--teal)">${esc(a.id)}</b> · <b>${esc(a.title)}</b><div class="muted" style="font-size:11.5px">${esc(a.sku)}</div></td>
+                      <td><span class="badge ${a.tone}">${esc(a.status)}</span></td>
+                      <td class="muted" style="font-size:12px">${esc(a.rule)}</td>
+                    </tr>`
+                  )
                   .join('')}
               </tbody>
             </table>
-            <div class="callout-bar" style="margin-top:12px;padding:10px 13px">
-              <b>核心协同价值：</b>
-              <span style="font-size:13px">外部订单帮我们攒钱并沉淀工业通用操作；内部同步用同一套工序编码与纠偏标签把最稀缺的「卡滞恢复」样本灌进 <b>Ingenieur</b> Skill 库，缩短工厂落地调试周期。</span>
-            </div>
           </div>
         </div>
-      `;
-    } else {
-      bodyHtml = `
-        <div class="grid-4" style="margin-bottom:12px">
-          ${mon.kpis
-            .map(
-              (k) => `
-            <div class="card tight">
-              <div class="muted" style="font-size:12.5px">${esc(k.label)}</div>
-              <div style="font-size:24px;font-weight:850;color:var(--teal);margin:4px 0">${esc(k.value)}</div>
-              <div class="muted" style="font-size:12px">${esc(k.sub)}</div>
-            </div>
-          `
-            )
+
+        <div class="card mint">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <h2 style="margin:0;color:var(--teal)">Ingenieur Skill 库（原始技能训练与纠偏沉淀）</h2>
+            <span class="badge blue">V1 埋 3 个轻量挂载点</span>
+          </div>
+          <div class="grid-3" style="gap:8px;margin-bottom:12px">
+            ${ing.mounts
+              .map(
+                (m) => `<div style="background:#fff;border:1px solid #c5e3db;border-radius:9px;padding:9px 10px">
+                  <div class="eyebrow" style="margin-bottom:2px">${esc(m.id)}</div>
+                  <b style="font-size:12.5px;display:block;margin-bottom:3px">${esc(m.title)}</b>
+                  <span class="muted" style="font-size:11.5px;line-height:1.45;display:block">${esc(m.desc)}</span>
+                </div>`
+              )
+              .join('')}
+          </div>
+
+          <div style="display:grid;gap:8px">
+            ${ing.skills
+              .map(
+                (s) => `
+              <div style="border:1px solid #c5e3db;border-radius:10px;padding:10px 12px;background:#fff">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px">
+                  <b style="font-size:13.5px">${esc(s.title)}</b>
+                  <span class="badge blue mono">Ingenieur · ${esc(s.ingCode)}</span>
+                </div>
+                <div class="muted" style="font-size:12px">${esc(s.detail)}</div>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      </div>
+
+      <div class="card tight" style="margin-top:14px">
+        <div class="grid-3" style="gap:12px">
+          ${ing.roadmap
+            .map(([st, desc]) => `<div><b style="color:var(--teal);font-size:13.5px">${esc(st)}：</b><span class="muted" style="font-size:13px">${esc(desc)}</span></div>`)
             .join('')}
         </div>
+      </div>
+    `;
+  }
 
-        <div class="grid-2">
-          <div class="card tight">
-            <div class="eyebrow">PRD 第 10 章 · 按任务「五档完成度」实时进度</div>
-            <h3 style="margin-bottom:4px">一眼挑出「差 1–2 条收尾」优先催收 &amp; 「零采」及时换供方</h3>
-            <div class="stacked-bar">
-              ${mon.fiveTiers.map((t) => `<div style="width:${t.pct}%;background:${t.color}" title="${esc(t.label)} ${t.pct}%">${t.pct}%</div>`).join('')}
-            </div>
-            <div style="display:grid;gap:5px;font-size:12.5px">
-              ${mon.fiveTiers
-                .map(
-                  (t) => `<div style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:3px;background:${t.color};flex-shrink:0"></span><b>${esc(t.label)}（${t.pct}%）</b><span class="muted">${esc(t.note)}</span></div>`
-                )
-                .join('')}
-            </div>
+  // 3.9 Stage ⑨: Project Management, 5-Tier Progress, True ROI & Bad Case Loop (DEDICATED SPACIOUS PAGE!)
+  function render3_9() {
+    const mon = P.monitoringData;
+    return `
+      <div class="page-head" style="margin-bottom:16px">
+        <div>
+          <div class="eyebrow">第三层 · 环节 ⑨ / 9（对应 PRD 第 10 章 · 经营监控）</div>
+          <h1>项目管理、<span>五档完成度与真账 ROI / Bad Case 闭环</span></h1>
+          <p class="sub">每天一眼看清「哪单差几条收尾」「哪单零采预警」「本单真金白银赚没赚钱」，并把踩过的坑写回下一单避坑清单。</p>
+        </div>
+        <a class="btn teal" href="${esc(P.links.workbenchLocal)}" target="_blank" rel="noopener noreferrer">进入 5173 交互工作台实操 ↗</a>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:16px">
+        ${mon.kpis
+          .map(
+            (k) => `
+          <div class="card">
+            <div class="muted" style="font-size:13px">${esc(k.label)}</div>
+            <div style="font-size:28px;font-weight:850;color:var(--teal);margin:6px 0">${esc(k.value)}</div>
+            <div class="muted" style="font-size:12.5px">${esc(k.sub)}</div>
           </div>
+        `
+          )
+          .join('')}
+      </div>
 
-          <div class="card tight">
-            <div class="eyebrow">真账 ROI 原则与 Bad Case 反哺闭环</div>
-            <ul style="margin:4px 0 10px;padding-left:18px;font-size:12.5px;color:var(--ink)">
-              ${mon.roiRules.map((r) => `<li style="margin-bottom:5px">${esc(r)}</li>`).join('')}
-            </ul>
+      <div class="grid-2" style="gap:16px">
+        <div class="card">
+          <div class="eyebrow">PRD 第 10 章 · 按任务「五档完成度」实时进度</div>
+          <h2>预测折算与实际交付严格分开，优先催收临近打满任务</h2>
+          <div class="stacked-bar" style="height:28px;margin:14px 0 16px">
+            ${mon.fiveTiers.map((t) => `<div style="width:${t.pct}%;background:${t.color}" title="${esc(t.label)} ${t.pct}%">${t.pct}%</div>`).join('')}
+          </div>
+          <div style="display:grid;gap:8px;font-size:13.5px">
+            ${mon.fiveTiers
+              .map(
+                (t) => `<div style="display:flex;align-items:center;gap:10px"><span style="width:12px;height:12px;border-radius:3px;background:${t.color};flex-shrink:0"></span><b>${esc(t.label)}（${t.pct}%）</b><span class="muted">${esc(t.note)}</span></div>`
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="eyebrow">0→1 真账 ROI 铁律与 Bad Case 反哺闭环</div>
+          <h2>算钱算量靠程序不靠 AI 瞎估，踩过的坑直接反哺第 3/5/6 章</h2>
+          <ul style="margin:8px 0 14px;padding-left:18px;font-size:13px;color:var(--ink);line-height:1.65">
+            ${mon.roiRules.map((r) => `<li style="margin-bottom:6px">${esc(r)}</li>`).join('')}
+          </ul>
+          <div class="table-wrap">
             <table class="std compact">
               <thead><tr><th>编号</th><th>已归档 Bad Case</th><th>反哺改进措施</th></tr></thead>
               <tbody>
@@ -1607,36 +1934,12 @@
             </table>
           </div>
         </div>
-      `;
-    }
-
-    return `
-      <div class="page-head" style="margin-bottom:12px">
-        <div>
-          <div class="eyebrow">第三层 · 我们怎么做 · PRD 实景 ⑤（对应第 4/9/10/13 章）</div>
-          <h1>历史库复用 · <span>Ingenieur Skill 库</span> · 项目管理与 ROI</h1>
-          <p class="sub">签收合格的外部数据沉淀复卖降本，合规与内部纠偏样本沉淀进 <b>Ingenieur</b> Skill 库训练原始技能，后台用真账看板盯进度与 Bad Case 闭环。</p>
-        </div>
-        <div class="pill-tabs teal-on" id="hubTabs">
-          <button class="${tab === 'reuse' ? 'on' : ''}" data-hub="reuse">对外复卖资产库 <i>7 条示范</i></button>
-          <button class="${tab === 'skill' ? 'on' : ''}" data-hub="skill">Ingenieur Skill 技能库 <i>3 个挂载点</i></button>
-          <button class="${tab === 'monitor' ? 'on' : ''}" data-hub="monitor">项目管理与 ROI 看板</button>
-        </div>
       </div>
-      ${bodyHtml}
     `;
   }
 
-  function bind3_6() {
-    $('hubTabs').querySelectorAll('button').forEach((b) => {
-      b.onclick = () => {
-        state.hubTab = b.dataset.hub;
-        renderPage();
-      };
-    });
-  }
+  // ==================== APPENDIX ====================
 
-  // Page A.1: Appendix — All references & links
   function renderA_1() {
     const groups = [];
     const map = new Map();
@@ -1654,7 +1957,7 @@
         <div>
           <div class="eyebrow">附录 · 引用材料与原始出处总汇</div>
           <h1>全部公开采购证据、定价依据与 <span>PRD / 工作台直达</span></h1>
-          <p class="sub">本汇报第一层市场证据、第二层高价值交付标准与第三层产品实景所引用的全部一手链接与文档均收录在此。</p>
+          <p class="sub">本汇报第一层市场证据、第二层高价值交付标准与第三层 9 环节实景所引用的全部一手链接与文档均收录在此。</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <a class="btn teal" href="${esc(P.links.feishuPrdZh)}" target="_blank" rel="noopener noreferrer">打开中文飞书总 PRD ↗</a>
@@ -1704,19 +2007,19 @@
       const ps = PAGES.filter((p) => p.layer === l.id);
       return `
         <div class="card tight" style="margin-bottom:10px">
-          <div class="eyebrow">${l.code} · ${l.name}</div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">
+          <div class="eyebrow">${l.code} · ${l.name}（${ps.length} 页）</div>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:6px">
             ${ps
               .map(
                 (p) =>
-                  `<button class="btn ${PAGES[state.pageIdx].id === p.id ? 'teal' : ''}" onclick="window.__jumpModal('${p.id}')"><span class="mono">${p.id}</span> ${esc(p.title)} <span style="opacity:.7;font-size:12px">(${p.pace})</span></button>`
+                  `<button class="btn sm ${PAGES[state.pageIdx].id === p.id ? 'teal' : ''}" onclick="window.__jumpModal('${p.id}')"><span class="mono">${p.id}</span> ${esc(p.title)}</button>`
               )
               .join('')}
           </div>
         </div>
       `;
     }).join('');
-    openModal('汇报目录 · 3 层 14 页快速跳转', html);
+    openModal(`汇报目录 · 3 层 ${PAGES.length} 页快速跳转`, html);
   }
 
   function openRefsModal() {
@@ -1816,7 +2119,6 @@
     );
   }
 
-  // Expose tiny handlers for inline buttons
   window.__go = (id) => goToId(id);
   window.__jumpModal = (id) => {
     closeModal();
@@ -1836,12 +2138,19 @@
     '2.2': [render2_2, bind2_2],
     '2.3': [render2_3, bind2_3],
     '2.4': [render2_4, bind2_4],
-    '3.1': [render3_1, null],
-    '3.2': [render3_2, bind3_2],
+    '2.5': [render2_5, null],
+    '2.6': [render2_6, null],
+    '2.7': [render2_7, null],
+    '3.0': [render3_0, null],
+    '3.1': [render3_1, bind3_1],
+    '3.2': [render3_2, null],
     '3.3': [render3_3, bind3_3],
     '3.4': [render3_4, bind3_4],
-    '3.5': [render3_5, bind3_5],
+    '3.5': [render3_5, null],
     '3.6': [render3_6, bind3_6],
+    '3.7': [render3_7, null],
+    '3.8': [render3_8, null],
+    '3.9': [render3_9, null],
     'A.1': [renderA_1, null],
   };
 
@@ -1852,7 +2161,6 @@
     if (bind) bind();
   }
 
-  // Wire global chrome controls
   $('brandHome').onclick = () => goToIdx(0);
   $('btnCatalog').onclick = openCatalogModal;
   $('btnRefs').onclick = openRefsModal;
@@ -1883,7 +2191,6 @@
     }
   });
 
-  // Boot from hash
   const initHash = location.hash.replace(/^#/, '');
   const initIdx = PAGES.findIndex((p) => p.id.toLowerCase() === initHash.toLowerCase());
   goToIdx(initIdx >= 0 ? initIdx : 0);
